@@ -3,176 +3,310 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SaiekimFilms — Os filmes que me marcaram</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter (neogrotesca estilo Helvetica) -->
+  <title>SaiekimFilms</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Helvetica Neue"', 'Helvetica', 'Inter', 'Arial', 'sans-serif'],
-          },
-          colors: {
-            ink: {
-              DEFAULT: '#1D1D1F',
-              secondary: '#515666',
-              muted: '#858B9C',
-            }
-          }
-        }
-      }
-    };
-  </script>
   <style>
     :root {
-      color-scheme: light;
+      --bg-base: #f2f5fa;
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-bg-strong: rgba(255, 255, 255, 0.8);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-shadow: 0 12px 36px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --glass-shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --radius-pill: 9999px;
+      --radius-card: 20px;
+      --radius-modal: 28px;
     }
 
     * {
       box-sizing: border-box;
-    }
-
-    html, body, button, input, select, textarea, h1, h2, h3, h4, h5, h6 {
-      font-family: 'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      color: #1D1D1F;
+      font-family: 'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif;
+      color: var(--text-primary);
       min-height: 100vh;
-      margin: 0;
-      background-color: #f2f5fa;
+      background-color: var(--bg-base);
       background-image:
-        radial-gradient(at 8% 6%, rgba(191, 219, 254, 0.65) 0px, transparent 50%),
-        radial-gradient(at 92% 10%, rgba(221, 214, 254, 0.58) 0px, transparent 48%),
-        radial-gradient(at 82% 86%, rgba(186, 230, 253, 0.52) 0px, transparent 52%),
-        radial-gradient(at 16% 88%, rgba(254, 243, 199, 0.36) 0px, transparent 50%);
+        radial-gradient(at 10% 10%, rgba(191, 219, 254, 0.65) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(221, 214, 254, 0.55) 0px, transparent 48%),
+        radial-gradient(at 50% 90%, rgba(224, 242, 254, 0.65) 0px, transparent 55%),
+        radial-gradient(at 80% 80%, rgba(254, 243, 199, 0.35) 0px, transparent 45%);
       background-attachment: fixed;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      padding-bottom: 64px;
+      overflow-x: hidden;
     }
 
-    /* Superfícies Liquid Glass */
-    .liquid-glass {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.48) 100%);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.84);
-      box-shadow:
-        0 12px 34px -14px rgba(31, 41, 55, 0.10),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.94);
+    /* ===== FLOATING LIQUID GLASS HEADER (1 LINHA SEMPRE) ===== */
+    .header-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      padding: 0 12px;
+      margin-bottom: 24px;
     }
 
-    .liquid-glass-strong {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.72) 100%);
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      box-shadow:
-        0 26px 64px -20px rgba(30, 41, 59, 0.20),
-        inset 0 1px 0 0 rgba(255, 255, 255, 1);
-    }
-
-    .liquid-pill-active {
-      background: linear-gradient(180deg, #FFFFFF 0%, #F4F6FC 100%);
-      color: #1D1D1F;
-      box-shadow:
-        0 4px 12px -4px rgba(31, 41, 55, 0.14),
-        inset 0 1px 0 0 rgba(255, 255, 255, 1);
-    }
-
-    /* 1. CABEÇALHO FLUTUANTE EM UMA ÚNICA LINHA HORIZONTAL */
-    .header-bar-inner {
+    .header-bar {
+      max-width: 1120px;
+      margin: 0 auto;
       display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      width: 100%;
+      flex-wrap: nowrap;
+      gap: clamp(6px, 1.5vw, 12px);
+      padding: 9px 12px 9px 18px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--glass-shadow);
     }
 
-    .header-brand {
-      display: inline-flex;
+    .brand {
+      display: flex;
       align-items: center;
       gap: 7px;
+      font-weight: 800;
+      font-size: clamp(0.84rem, 2.2vw, 1.05rem);
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
       white-space: nowrap;
       flex-shrink: 0;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      font-size: clamp(0.82rem, 1.5vw, 1.05rem);
+      user-select: none;
     }
 
-    .header-nav-tabs {
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.45);
+      flex-shrink: 0;
+    }
+
+    .nav-tabs {
       display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
       align-items: center;
+      flex-wrap: nowrap;
       gap: 2px;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.72);
       min-width: 0;
+      flex-shrink: 1;
+      overflow: hidden;
     }
 
-    .header-tab-btn {
-      white-space: nowrap;
-      border-radius: 9999px;
-      font-weight: 500;
-      font-size: clamp(0.68rem, 1.3vw, 0.85rem);
-      padding: clamp(5px, 1vw, 7px) clamp(8px, 1.8vw, 18px);
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: clamp(0.7rem, 1.9vw, 0.86rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      padding: 7px clamp(7px, 1.6vw, 15px);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
       transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-tab.active {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-primary);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
     }
 
     .header-actions {
       display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
-    /* Título de Destaque */
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.58);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--glass-shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.92);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn.active {
+      background: var(--text-primary);
+      color: #fff;
+      border-color: var(--text-primary);
+    }
+
+    /* ===== COLLAPSIBLE SEARCH PANEL ===== */
+    .search-panel-wrap {
+      max-width: 780px;
+      margin: 12px auto 0;
+      display: none;
+      animation: slideDown 0.22s ease;
+    }
+
+    .search-panel-wrap.open {
+      display: block;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .search-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    .search-input,
+    .filter-select {
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+    }
+
+    .filter-select {
+      flex: 0 1 170px;
+      cursor: pointer;
+    }
+
+    .search-input:focus,
+    .filter-select:focus {
+      background: #fff;
+      border-color: rgba(37, 99, 235, 0.45);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .main-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ===== HERO TOP 10 (10 COLUNAS GRUDADAS, SEM ESPAÇO ENTRE ELAS) ===== */
+    .hero-section {
+      margin-bottom: 28px;
+    }
+
     .hero-title {
-      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      text-align: center;
+      font-size: clamp(1.9rem, 4.4vw, 3.2rem);
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1.06;
-      color: #1D1D1F;
-      margin: 0;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      padding: 0 8px;
     }
 
-    .hero-dot {
-      color: #858B9C;
+    .hero-title .dot {
+      color: #858b9c;
     }
 
-    /* 2. TOP 10 FIXO NA HORIZONTAL (10 colunas sempre lado a lado) */
-    .top10-slices {
+    .top10-strip-frame {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 6px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    .top10-strip {
       display: grid;
       grid-template-columns: repeat(10, minmax(0, 1fr));
-      gap: 6px;
+      gap: 0;
       width: 100%;
+      overflow: hidden;
+      border-radius: 15px;
     }
 
     .top10-slice {
       position: relative;
       height: 210px;
       overflow: hidden;
-      border-radius: 12px;
-      min-width: 0;
+      cursor: pointer;
+      background: linear-gradient(160deg, rgba(226, 232, 240, 0.85), rgba(241, 245, 249, 0.95));
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      transition: transform 0.22s ease, filter 0.22s ease;
+      border-radius: 0;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .top10-slice:first-child {
+      border-top-left-radius: 15px;
+      border-bottom-left-radius: 15px;
+    }
+
+    .top10-slice:last-child {
+      border-top-right-radius: 15px;
+      border-bottom-right-radius: 15px;
     }
 
     .top10-slice:hover {
       filter: brightness(1.06);
-      transform: translateY(-2px);
       z-index: 2;
+    }
+
+    .top10-accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      z-index: 3;
     }
 
     .top10-slice img {
@@ -182,1141 +316,1334 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
+      z-index: 1;
+      display: block;
     }
 
-    .top10-slice-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      z-index: 15;
+    .top10-slice-overlay {
+      position: relative;
+      z-index: 2;
+      padding: 28px 4px 8px;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.45) 60%, transparent 100%);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
     }
 
-    .top10-slice-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.08) 38%, rgba(15, 23, 42, 0.82) 100%);
-      z-index: 10;
-      pointer-events: none;
+    .top10-num {
+      font-size: clamp(0.95rem, 1.8vw, 1.45rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
     }
 
-    /* 3. GRADE PRINCIPAL DE FILMES (ACERVO E NOSTALGIA) */
-    .shelf-grid {
+    .top10-name {
+      font-size: clamp(0.55rem, 0.9vw, 0.68rem);
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.94);
+      line-height: 1.15;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      word-break: break-word;
+    }
+
+    /* ===== MOVIE GRID (RESPONSIVA / MODULAR) ===== */
+    .movie-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
       gap: 18px;
-      width: 100%;
     }
 
     .movie-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-card);
+      padding: 8px;
+      box-shadow: var(--glass-shadow-sm);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
     }
 
     .movie-card:hover {
       transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.11), inset 0 1px 0 #fff;
     }
 
-    .poster-frame {
+    .poster-box {
       position: relative;
       width: 100%;
       aspect-ratio: 2 / 3;
+      border-radius: 14px;
       overflow: hidden;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      box-shadow:
-        0 12px 28px -14px rgba(30, 41, 59, 0.16),
-        0 2px 6px rgba(30, 41, 59, 0.04);
-      transition: box-shadow 0.28s ease;
+      background: linear-gradient(155deg, #e2e8f0, #f1f5f9);
     }
 
-    .movie-card:hover .poster-frame {
-      box-shadow:
-        0 20px 40px -14px rgba(30, 41, 59, 0.24),
-        0 6px 14px rgba(30, 41, 59, 0.06);
-    }
-
-    .poster-frame img {
+    .poster-box img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center;
+      z-index: 2;
+      display: block;
     }
 
-    /* Modal de Detalhes Compacto */
-    .detail-modal-card {
-      width: 100%;
-      max-width: 640px;
-      max-height: 90vh;
+    .poster-fallback {
+      position: absolute;
+      inset: 0;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 1;
     }
 
-    .detail-poster-box {
-      position: relative;
-      width: 190px;
-      aspect-ratio: 2 / 3;
-      overflow: hidden;
-      border-radius: 16px;
-      flex-shrink: 0;
+    .poster-fallback-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .poster-fallback-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      text-align: center;
+      margin: auto 0;
+    }
+
+    .poster-fallback-line {
+      width: 28px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(15, 23, 42, 0.18);
       margin: 0 auto;
     }
 
-    .detail-poster-box img {
+    .rank-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 3;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.84);
+      color: #fff;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .card-meta {
+      padding: 9px 4px 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-year {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* ===== TOP 10 MANAGEMENT TAB (DRAG & DROP) ===== */
+    .top10-tab-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .top10-tab-header h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .top10-tab-header p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .top10-manage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 18px;
+    }
+
+    .top10-manage-card {
+      cursor: grab;
+    }
+
+    .top10-manage-card:active {
+      cursor: grabbing;
+    }
+
+    .top10-manage-card.dragging {
+      opacity: 0.45;
+      transform: scale(0.96);
+    }
+
+    .top10-manage-card.drag-over {
+      outline: 2px dashed var(--accent);
+      outline-offset: 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 24px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-modal);
+      max-width: 480px;
+      margin: 36px auto;
+    }
+
+    .empty-state h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ===== MODALS ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.32);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(32px) saturate(190%);
+      -webkit-backdrop-filter: blur(32px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: var(--radius-modal);
+      box-shadow: 0 28px 64px rgba(15, 23, 42, 0.18), inset 0 1px 0 #fff;
+      padding: 22px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--text-primary);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .detail-poster-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-poster {
+      width: 100%;
+      max-width: 185px;
+      aspect-ratio: 2 / 3;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(145deg, #e2e8f0, #f1f5f9);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+    }
+
+    .detail-poster img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      z-index: 2;
     }
 
-    /* Painel Flutuante de Busca e Filtros */
-    .search-panel {
-      transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.28s ease;
+    .upload-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    .search-panel-closed {
+
+    .btn-secondary {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #fff;
+    }
+
+    .btn-danger-ghost {
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border: none;
+      background: transparent;
+      color: #dc2626;
+      cursor: pointer;
+    }
+
+    .poster-hint {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .detail-info h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      padding-right: 32px;
+      line-height: 1.18;
+    }
+
+    .detail-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .tag-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--text-secondary);
+    }
+
+    .detail-synopsis {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: var(--text-primary);
+      color: #fff;
+    }
+
+    .btn-primary.in-top10 {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: 14px 0 6px;
+    }
+
+    .text-input,
+    .text-area {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 14px;
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    .text-area {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
       opacity: 0;
-      transform: translateY(-8px) scale(0.985);
-      max-height: 0;
       pointer-events: none;
-      overflow: hidden;
+      transition: all 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
     }
-    .search-panel-open {
+
+    .toast.show {
       opacity: 1;
-      transform: translateY(0) scale(1);
-      max-height: 240px;
-      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
     }
 
-    /* Drag & Drop */
-    .drag-over {
-      outline: 2px dashed rgba(99, 102, 241, 0.6);
-      outline-offset: 3px;
-      transform: scale(1.02);
-    }
-
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.975); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .animate-modal {
-      animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    /* ===== RESPONSIVO FINO PARA CELULAR (MANTÉM HEADER EM 1 LINHA SEM VAZAR) ===== */
+    @media (max-width: 560px) {
+      .header-wrap {
+        padding: 0 8px;
+      }
+      .header-bar {
+        padding: 7px 8px 7px 12px;
+        gap: 5px;
+      }
+      .brand {
+        font-size: 0.78rem;
+        gap: 5px;
+      }
+      .brand-dot {
+        width: 7px;
+        height: 7px;
+      }
+      .nav-tabs {
+        padding: 2px;
+        gap: 1px;
+      }
+      .nav-tab {
+        font-size: 0.65rem;
+        padding: 5px 6px;
+        letter-spacing: -0.02em;
+      }
+      .icon-btn {
+        width: 28px;
+        height: 28px;
+      }
+      .icon-btn svg {
+        width: 14px;
+        height: 14px;
+      }
+      .header-actions {
+        gap: 3px;
+      }
+      .movie-grid,
+      .top10-manage-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .top10-strip-frame {
+        padding: 4px;
+        border-radius: 16px;
+      }
+      .top10-strip {
+        border-radius: 12px;
+      }
+      .top10-slice {
+        height: 185px;
+      }
+      .top10-slice:first-child {
+        border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px;
+      }
+      .top10-slice:last-child {
+        border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px;
+      }
+      .top10-slice-overlay {
+        padding: 20px 2px 6px;
+      }
+      .top10-num {
+        font-size: 0.92rem;
+      }
+      .top10-name {
+        font-size: 0.48rem;
+      }
+      .detail-layout {
+        grid-template-columns: 1fr;
+      }
+      .detail-poster-wrap {
+        align-items: center;
+      }
+      .detail-poster {
+        max-width: 165px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
-<body class="flex flex-col antialiased selection:bg-indigo-200/70 selection:text-ink">
+<body>
 
-  <!-- ================= 1. CABEÇALHO FLUTUANTE EM UMA ÚNICA LINHA ================= -->
-  <header class="sticky top-4 z-40 px-3 sm:px-6 lg:px-8">
-    <div class="max-w-5xl mx-auto">
-      <div class="liquid-glass header-bar-inner rounded-full px-3 sm:px-4 py-2">
-        <!-- Esquerda: Logo -->
-        <button onclick="switchTab('acervo')" class="header-brand text-ink hover:opacity-75 transition-opacity pl-1">
-          <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-blue-500 to-violet-500 shrink-0"></span>
-          <span>SaiekimFilms</span>
-        </button>
-
-        <!-- Centro: Abas na mesma linha -->
-        <nav class="header-nav-tabs p-1 rounded-full bg-white/45 border border-white/60">
-          <button id="tabAcervo" onclick="switchTab('acervo')" class="header-tab-btn liquid-pill-active">
-            Acervo
-          </button>
-          <button id="tabNostalgia" onclick="switchTab('nostalgia')" class="header-tab-btn text-ink-secondary hover:text-ink">
-            Nostalgia
-          </button>
-          <button id="tabTop10" onclick="switchTab('top10')" class="header-tab-btn text-ink-secondary hover:text-ink">
-            Meu Top 10
-          </button>
-        </nav>
-
-        <!-- Direita: Busca e "+" -->
-        <div class="header-actions">
-          <button
-            id="searchToggleBtn"
-            onclick="toggleSearchPanel()"
-            title="Buscar e filtrar"
-            aria-label="Buscar e filtrar"
-            class="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-ink-secondary hover:text-ink hover:bg-white/75 border border-transparent hover:border-white/85 transition-all"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/>
-            </svg>
-          </button>
-
-          <button
-            onclick="openAddModal()"
-            title="Adicionar filme"
-            aria-label="Adicionar filme"
-            class="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-ink-secondary hover:text-ink hover:bg-white/75 border border-transparent hover:border-white/85 transition-all"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5"/>
-            </svg>
-          </button>
-        </div>
+  <header class="header-wrap">
+    <nav class="header-bar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>SaiekimFilms</span>
       </div>
 
-      <!-- Painel Flutuante de Busca e Filtros (OCULTO por padrão) -->
-      <div id="searchPanel" class="search-panel search-panel-closed mt-3">
-        <div class="liquid-glass-strong rounded-[24px] p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-          <div class="relative flex-1">
-            <svg class="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/>
-            </svg>
-            <input
-              type="text"
-              id="searchInput"
-              oninput="renderShelf()"
-              placeholder="Pesquisar filme pelo título..."
-              class="w-full pl-10 pr-4 py-2 rounded-2xl bg-white/80 border border-white text-sm text-ink placeholder-ink-muted focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-300/60 transition"
-            />
-          </div>
+      <div class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="acervo">Acervo</button>
+        <button class="nav-tab" data-tab="nostalgia">Nostalgia</button>
+        <button class="nav-tab" data-tab="top10">Meu Top 10</button>
+      </div>
 
-          <select
-            id="genreFilter"
-            onchange="renderShelf()"
-            class="px-3.5 py-2 rounded-2xl bg-white/80 border border-white text-sm text-ink focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-300/60 sm:w-44"
-          >
-            <option value="all">Todos os gêneros</option>
-          </select>
+      <div class="header-actions">
+        <button class="icon-btn" id="toggleSearchBtn" title="Buscar e filtrar" aria-label="Buscar e filtrar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="openAddBtn" title="Adicionar filme" aria-label="Adicionar filme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
 
-          <select
-            id="sortSelect"
-            onchange="renderShelf()"
-            class="px-3.5 py-2 rounded-2xl bg-white/80 border border-white text-sm text-ink focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-300/60 sm:w-44"
-          >
-            <option value="default">Ordem da lista</option>
-            <option value="alpha">A – Z</option>
-            <option value="alpha_desc">Z – A</option>
-            <option value="year_desc">Mais recentes</option>
-            <option value="year_asc">Mais antigos</option>
-          </select>
-        </div>
+    <div class="search-panel-wrap" id="searchPanelWrap">
+      <div class="search-panel">
+        <input type="text" class="search-input" id="searchInput" placeholder="Buscar filme pelo nome..." />
+        <select class="filter-select" id="genreFilter">
+          <option value="todos">Todos os gêneros</option>
+        </select>
+        <select class="filter-select" id="sortSelect">
+          <option value="default">Ordem da lista</option>
+          <option value="az">Título (A–Z)</option>
+          <option value="year_desc">Mais recentes</option>
+          <option value="year_asc">Mais antigos</option>
+        </select>
       </div>
     </div>
   </header>
 
-  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+  <main class="main-container" id="mainContainer"></main>
 
-    <!-- Prateleira (Acervo / Nostalgia) -->
-    <section id="viewShelf">
-      <!-- 2. TOP 10 FIXO NA HORIZONTAL (visível apenas na aba Acervo) -->
-      <div id="heroTop10" class="mb-10 pt-2">
-        <div class="mb-6 text-center px-2">
-          <h1 class="hero-title">Os filmes que me marcaram<span class="hero-dot">.</span></h1>
-        </div>
-        <div class="liquid-glass rounded-[20px] p-2">
-          <div id="top10Strip" class="top10-slices"></div>
-        </div>
-      </div>
-
-      <!-- 3. Grade Principal de Filmes -->
-      <div id="moviesGrid" class="shelf-grid"></div>
-
-      <!-- Estado Vazio da Busca -->
-      <div id="emptyState" class="hidden text-center py-16 liquid-glass rounded-[28px] max-w-md mx-auto">
-        <p class="text-base font-semibold text-ink">Nenhum filme encontrado</p>
-        <p class="text-sm text-ink-secondary mt-1">Tente outro termo ou altere o gênero na busca.</p>
-        <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-full bg-white/90 hover:bg-white border border-white text-xs font-semibold text-ink shadow-sm transition">
-          Limpar busca
-        </button>
-      </div>
-    </section>
-
-    <!-- Aba Meu Top 10 (Reordenação por Drag & Drop) -->
-    <section id="viewTop10" class="hidden space-y-6">
-      <div class="px-1">
-        <h2 class="text-xl font-bold tracking-tight text-ink">Meu Top 10</h2>
-      </div>
-      <div id="top10Grid" class="shelf-grid"></div>
-
-      <div id="top10Empty" class="hidden text-center py-20 liquid-glass rounded-[32px] max-w-lg mx-auto px-6">
-        <p class="text-xl font-bold tracking-tight text-ink">Seu Top 10 está vazio</p>
-        <p class="text-sm text-ink-secondary mt-2 leading-relaxed">Clique em qualquer filme no Acervo ou em Nostalgia para adicioná-lo ao seu Top 10. Depois, arraste e solte para ordenar.</p>
-      </div>
-    </section>
-  </main>
-
-  <!-- Rodapé Discreto -->
-  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 pt-2 text-center text-xs text-ink-muted">
-    SaiekimFilms — Alterações salvas automaticamente neste navegador.
-  </footer>
-
-  <!-- ================= MODAL DE DETALHES COMPACTO ================= -->
-  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/20 backdrop-blur-md">
-    <div class="detail-modal-card relative liquid-glass-strong rounded-[28px] overflow-hidden flex flex-col animate-modal">
-      <button onclick="closeDetailModal()" aria-label="Fechar" class="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-full bg-white/85 hover:bg-white border border-white flex items-center justify-center text-ink-secondary hover:text-ink shadow-sm transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-
-      <div class="overflow-y-auto p-5 sm:p-6">
-        <div class="flex flex-col sm:flex-row gap-6">
-          <!-- Capa limitada a 190px (2:3) + Upload PNG/JPG -->
-          <div class="w-full sm:w-[190px] shrink-0 space-y-2.5">
-            <div id="modalPoster" class="detail-poster-box poster-frame bg-white/60"></div>
-
-            <input id="detailPosterInput" type="file" accept="image/png, image/jpeg, image/jpg" class="hidden" onchange="handleDetailPosterUpload(event)" />
-            <div class="flex gap-1.5">
-              <button type="button" onclick="document.getElementById('detailPosterInput').click()" class="flex-1 py-2 px-2.5 rounded-xl bg-white/85 hover:bg-white border border-white text-[11px] font-semibold text-ink shadow-sm transition">
-                Enviar capa
-              </button>
-              <button id="removeDetailPosterBtn" type="button" onclick="removeDetailPoster()" class="hidden py-2 px-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200/80 text-[11px] font-semibold text-rose-700 transition">
-                Remover
-              </button>
-            </div>
-            <p id="modalPosterPathHint" class="text-[10px] text-ink-muted text-center truncate" title="Caminho sugerido na pasta capas/ do GitHub Pages"></p>
-
-            <button id="modalTop10Btn" onclick="toggleTop10FromModal()" class="w-full py-2 px-3 rounded-xl text-xs font-semibold transition"></button>
+  <!-- MODAL DETALHES -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeDetailModal" aria-label="Fechar">✕</button>
+      <div class="detail-layout">
+        <div class="detail-poster-wrap">
+          <div class="detail-poster" id="detailPoster"></div>
+          <div class="upload-actions">
+            <label class="btn-secondary" for="detailCoverInput">Trocar capa (PNG/JPG)</label>
+            <input type="file" id="detailCoverInput" accept="image/png,image/jpeg,image/webp" hidden />
+            <button type="button" class="btn-danger-ghost" id="removeCoverBtn" style="display:none;">Remover capa local</button>
+            <div class="poster-hint" id="posterFileHint"></div>
           </div>
+        </div>
 
-          <!-- Informações -->
-          <div class="flex-1 min-w-0 space-y-3.5">
-            <div class="pr-6">
-              <div class="flex flex-wrap items-center gap-1.5 mb-2">
-                <span id="modalCategoryBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/80 border border-white text-ink-secondary"></span>
-                <span id="modalGenreBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/65 border border-white/80 text-ink-secondary"></span>
-                <span id="modalYearBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/65 border border-white/80 text-ink-secondary tabular-nums"></span>
-              </div>
-              <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-ink leading-tight"></h2>
-            </div>
-
-            <div>
-              <p class="text-[10px] uppercase tracking-wider text-ink-secondary font-semibold mb-1">Sinopse</p>
-              <p id="modalSynopsis" class="text-sm text-ink-secondary leading-relaxed"></p>
-            </div>
-
-            <div>
-              <label for="modalReview" class="block text-[10px] uppercase tracking-wider text-ink-secondary font-semibold mb-1">Resenha Pessoal</label>
-              <textarea
-                id="modalReview"
-                rows="3"
-                placeholder="Escreva o que mais marcou você nesse filme..."
-                class="w-full rounded-2xl bg-white/80 border border-white px-3.5 py-2.5 text-sm text-ink placeholder-ink-muted focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-300/60 transition"
-              ></textarea>
-            </div>
-
-            <div class="flex items-center justify-end gap-2 pt-1">
-              <button onclick="closeDetailModal()" class="px-4 py-2 rounded-full bg-white/75 hover:bg-white border border-white text-xs font-medium text-ink-secondary hover:text-ink transition">
-                Fechar
-              </button>
-              <button onclick="saveDetailModal()" class="px-5 py-2 rounded-full bg-ink hover:bg-black text-white text-xs font-semibold shadow-sm transition">
-                Salvar
-              </button>
-            </div>
+        <div class="detail-info">
+          <h2 id="detailTitle"></h2>
+          <div class="detail-tags">
+            <span class="tag-pill" id="detailYear"></span>
+            <span class="tag-pill" id="detailGenre"></span>
+            <span class="tag-pill" id="detailCategory"></span>
           </div>
+          <p class="detail-synopsis" id="detailSynopsis"></p>
+          <button class="btn-primary" id="toggleTop10Btn">Adicionar ao Top 10</button>
+
+          <label class="field-label" for="reviewInput">Minha resenha / anotações</label>
+          <textarea class="text-area" id="reviewInput" placeholder="Escreva o que mais te marcou neste filme..."></textarea>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ================= MODAL ADICIONAR FILME ================= -->
-  <div id="addModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/20 backdrop-blur-md">
-    <div class="relative w-full max-w-md liquid-glass-strong rounded-[28px] overflow-hidden max-h-[90vh] flex flex-col animate-modal">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-white/65">
-        <h3 class="text-lg font-bold tracking-tight text-ink">Adicionar Filme</h3>
-        <button onclick="closeAddModal()" class="w-8 h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-ink-secondary hover:text-ink transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <form onsubmit="handleAddMovie(event)" class="p-5 sm:p-6 space-y-3.5 overflow-y-auto">
-        <div>
-          <label for="newTitle" class="block text-[10px] uppercase tracking-wider text-ink-secondary font-semibold mb-1">Título *</label>
-          <input id="newTitle" required type="text" placeholder="Ex: Interstelar" class="w-full px-3.5 py-2 rounded-2xl bg-white/80 border border-white text-sm text-ink placeholder-ink-muted focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-300/60" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="newYear" class="block text-[10px] uppercase tracking-wider text-ink-secondary font-semibold mb-1">Ano</label>
-            <input id="newYear" type="number" min="1900" max="2035" placeholder="2026" class="w-full px-3.5 py-2 rounded-2xl bg-white/80 border border-white text-sm text-ink focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-300/60" />
-          </div>
-          <div>
-            <label for="newCategory" class="block text-[10px] uppercase tracking-wider text-ink-secondary font-semibold mb-1">Coleção</label>
-            <select id="newCategory" class="w-full px-3.5 py-2 rounded-2xl bg-white/80 border border-white text-sm text-ink focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-300/60">
-              <option value="acervo">Acervo</option>
-              <option value="nostalgia">Nostalgia</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label for="newGenre" class="block text-[10px] uppercase tracking-wider text-ink-secondary font-semibold mb-1">Gênero</label>
-          <select id="newGenre" class="w-full px-3.5 py-2 rounded-2xl bg-white/80 border border-white text-sm text-ink focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-300/60"></select>
-        </div>
+  <!-- MODAL ADICIONAR FILME -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal-card" style="max-width: 480px;">
+      <button class="modal-close" id="closeAddModal" aria-label="Fechar">✕</button>
+      <h2 style="font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px;">Adicionar Filme</h2>
+      <form id="addMovieForm">
+        <label class="field-label" for="newTitle">Título do filme</label>
+        <input class="text-input" id="newTitle" type="text" required placeholder="Ex: O Grande Truque" />
 
-        <!-- Upload manual de capa para o novo filme -->
-        <div>
-          <span class="block text-[10px] uppercase tracking-wider text-ink-secondary font-semibold mb-1.5">Capa (PNG/JPG)</span>
-          <input id="newPosterInput" type="file" accept="image/png, image/jpeg, image/jpg" class="hidden" onchange="handleNewPosterUpload(event)" />
-          <div class="flex items-center gap-3">
-            <div id="newPosterPreview" class="relative w-12 aspect-[2/3] rounded-xl bg-white/75 border border-white flex items-center justify-center overflow-hidden text-[10px] text-ink-muted shrink-0">
-              2:3
-            </div>
-            <div class="flex flex-col gap-1">
-              <button type="button" onclick="document.getElementById('newPosterInput').click()" class="px-3.5 py-1.5 rounded-xl bg-white/85 hover:bg-white border border-white text-xs font-semibold text-ink shadow-sm transition">
-                Enviar capa (PNG/JPG)
-              </button>
-              <button id="removeNewPosterBtn" type="button" onclick="removeNewPoster()" class="hidden text-left px-1 text-[11px] font-semibold text-rose-600 hover:text-rose-700 transition">
-                Remover capa
-              </button>
-            </div>
+        <div class="form-row">
+          <div>
+            <label class="field-label" for="newYear">Ano</label>
+            <input class="text-input" id="newYear" type="number" min="1900" max="2035" placeholder="2006" />
+          </div>
+          <div>
+            <label class="field-label" for="newGenre">Gênero</label>
+            <input class="text-input" id="newGenre" type="text" placeholder="Ficção / Drama" />
           </div>
         </div>
 
-        <div>
-          <label for="newSynopsis" class="block text-[10px] uppercase tracking-wider text-ink-secondary font-semibold mb-1">Sinopse</label>
-          <textarea id="newSynopsis" rows="3" placeholder="Breve resumo do filme..." class="w-full px-3.5 py-2 rounded-2xl bg-white/80 border border-white text-sm text-ink placeholder-ink-muted focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-300/60"></textarea>
-        </div>
-        <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-full bg-white/75 hover:bg-white border border-white text-xs font-medium text-ink-secondary hover:text-ink transition">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-full bg-ink hover:bg-black text-white text-xs font-semibold shadow-sm transition">Adicionar</button>
+        <label class="field-label" for="newCategory">Prateleira</label>
+        <select class="text-input" id="newCategory">
+          <option value="acervo">Acervo</option>
+          <option value="nostalgia">Nostalgia</option>
+        </select>
+
+        <label class="field-label" for="newCoverInput">Capa (PNG/JPG opcional)</label>
+        <input class="text-input" id="newCoverInput" type="file" accept="image/png,image/jpeg,image/webp" />
+
+        <label class="field-label" for="newSynopsis">Sinopse curta</label>
+        <textarea class="text-area" id="newSynopsis" placeholder="Resumo do filme..."></textarea>
+
+        <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+          <button type="submit" class="btn-primary">Salvar na prateleira</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Toast Flutuante -->
-  <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
+  <div class="toast" id="toast"></div>
 
   <script>
     const STORAGE_KEY = 'saiekimfilms_v2';
 
-    const ALL_GENRES = [
-      'Ação', 'Animação', 'Aventura', 'Biografia', 'Comédia',
-      'Crime', 'Drama', 'Épico', 'Fantasia', 'Ficção Científica',
-      'Guerra', 'Heróis', 'Suspense'
+    const TOP10_COLORS = [
+      '#eab308', '#ec4899', '#3b82f6', '#f97316', '#22c55e',
+      '#14b8a6', '#8b5cf6', '#f59e0b', '#0ea5e9', '#84cc16'
     ];
 
-    const SLICE_COLORS = [
-      '#eab308', '#f43f5e', '#3b82f6', '#f97316', '#22c55e',
-      '#14b8a6', '#8b5cf6', '#d97706', '#0ea5e9', '#84cc16'
+    const FALLBACK_GRADIENTS = [
+      'linear-gradient(155deg, #dbeafe 0%, #ede9fe 55%, #f1f5f9 100%)',
+      'linear-gradient(155deg, #dcfce7 0%, #e0f2fe 55%, #f8fafc 100%)',
+      'linear-gradient(155deg, #fce7f3 0%, #e0e7ff 55%, #f8fafc 100%)',
+      'linear-gradient(155deg, #fef3c7 0%, #e2e8f0 55%, #f1f5f9 100%)',
+      'linear-gradient(155deg, #e0e7ff 0%, #dbeafe 55%, #f3e8ff 100%)',
+      'linear-gradient(155deg, #cffafe 0%, #e0e7ff 55%, #f1f5f9 100%)'
     ];
 
-    // Top 10 inicial preenchido para visualização imediata
-    const DEFAULT_TOP10 = [1, 3, 6, 2, 8, 5, 10, 4, 50, 65];
-
-    function slugifyPosterFile(title) {
-      const slug = String(title || '')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
+    function slugify(str) {
+      return (str || '')
         .toLowerCase()
+        .normalize('NFD').replace(/[̀-ͯ]/g, '')
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-+|-+$/g, '');
-      return `capas/${slug || 'filme'}.jpg`;
     }
 
-    // Todos os 104 filmes (88 Acervo + 16 Nostalgia)
     const DEFAULT_MOVIES = [
-      { id: 1, title: 'Interstelar', year: 2014, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Uma equipe de exploradores viaja através de um buraco de minhoca no espaço na tentativa de garantir a sobrevivência da humanidade.' },
-      { id: 2, title: 'Sempre Ao Seu Lado', year: 2009, genre: 'Drama', category: 'acervo', synopsis: 'Um professor universitário adota um cachorro akita que continua esperando por ele na estação de trem todos os dias.' },
-      { id: 3, title: 'Guerra Mundial Z', year: 2013, genre: 'Ação', category: 'acervo', synopsis: 'Um ex-investigador da ONU percorre o mundo em uma corrida contra o tempo para deter uma pandemia zumbi.' },
-      { id: 4, title: 'A Procura Da Felicidade', year: 2006, genre: 'Drama', category: 'acervo', synopsis: 'Um pai lutando contra dificuldades financeiras faz de tudo para construir uma vida melhor para o filho.' },
-      { id: 5, title: 'Mad Max: Estrada da Fúria', year: 2015, genre: 'Ação', category: 'acervo', synopsis: 'Em um deserto pós-apocalíptico, Max se junta a Furiosa em uma fuga alucinante contra um tirano.' },
-      { id: 6, title: 'Sniper Americano', year: 2014, genre: 'Guerra', category: 'acervo', synopsis: 'A história real do atirador de elite Chris Kyle e o impacto da guerra sobre sua vida e família.' },
-      { id: 7, title: 'Eu Sou a Lenda', year: 2007, genre: 'Ficção Científica', category: 'acervo', synopsis: 'O último sobrevivente aparente em Nova York busca diariamente a cura para um vírus devastador.' },
-      { id: 8, title: 'Blade Runner 2049', year: 2017, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Um novo blade runner descobre um segredo enterrado há muito tempo que pode mergulhar a sociedade no caos.' },
-      { id: 9, title: 'Duna 1/2', year: 2021, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Paul Atreides viaja ao perigoso planeta desértico Arrakis para garantir o futuro de sua família e povo.' },
-      { id: 10, title: 'Watchmen - O Filme', year: 2009, genre: 'Heróis', category: 'acervo', synopsis: 'Em um 1985 alternativo, o assassinato de um antigo herói revela uma conspiração mortal.' },
-      { id: 11, title: 'The Odyssey', year: 2026, genre: 'Épico', category: 'acervo', synopsis: 'Adaptação épica da jornada de Odisseu de volta para Ítaca após a Guerra de Troia.' },
-      { id: 12, title: 'A Origem', year: 2010, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Um ladrão que invade sonhos recebe a missão inversa: plantar uma ideia na mente de um alvo.' },
-      { id: 13, title: 'Oppenheimer', year: 2023, genre: 'Biografia', category: 'acervo', synopsis: 'A trajetória de J. Robert Oppenheimer e o dilema moral na criação da bomba atômica.' },
-      { id: 14, title: 'Imortais', year: 2011, genre: 'Épico', category: 'acervo', synopsis: 'Teseu lidera a resistência humana contra o brutal Rei Hipérion na Grécia Antiga.' },
-      { id: 15, title: 'Corações de Ferro', year: 2014, genre: 'Guerra', category: 'acervo', synopsis: 'A tripulação de um tanque americano enfrenta uma missão suicida no final da Segunda Guerra Mundial.' },
-      { id: 16, title: 'Tróia', year: 2004, genre: 'Épico', category: 'acervo', synopsis: 'A lendária guerra entre gregos e troianos protagonizada por Aquiles e Heitor.' },
-      { id: 17, title: 'O Curioso Caso de Benjamin Button', year: 2008, genre: 'Drama', category: 'acervo', synopsis: 'Um homem nasce idoso e rejuvenesce com o passar do tempo enquanto tenta viver um grande amor.' },
-      { id: 18, title: 'Sequência: Avatar', year: 2009, genre: 'Ficção Científica', category: 'acervo', synopsis: 'A saga de Jake Sully e Neytiri protegendo as florestas e oceanos de Pandora.' },
-      { id: 19, title: 'Peaky Blinders: O Homem Imortal', year: 2026, genre: 'Crime', category: 'acervo', synopsis: 'Thomas Shelby retorna em meio à Segunda Guerra Mundial para enfrentar novos inimigos em Birmingham.' },
-      { id: 20, title: 'F1 - O Filme', year: 2025, genre: 'Ação', category: 'acervo', synopsis: 'Um piloto veterano retorna às pistas de Fórmula 1 para mentorar um jovem talento.' },
-      { id: 21, title: 'O Irlandês', year: 2019, genre: 'Crime', category: 'acervo', synopsis: 'O assassino de aluguel Frank Sheeran relembra décadas de serviço à máfia.' },
-      { id: 22, title: 'O Pior Vizinho do Mundo', year: 2022, genre: 'Drama', category: 'acervo', synopsis: 'Um viúvo rabugento tem sua rotina transformada quando uma família acolhedora se muda ao lado.' },
-      { id: 23, title: 'Lucy', year: 2014, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Uma jovem desenvolve capacidades cerebrais extraordinárias após exposição a uma droga sintética.' },
-      { id: 24, title: 'O Regresso', year: 2015, genre: 'Aventura', category: 'acervo', synopsis: 'Abandonado para morrer no inverno selvagem, um explorador luta para sobreviver e buscar justiça.' },
-      { id: 25, title: 'O Lobo de Wall Street', year: 2013, genre: 'Crime', category: 'acervo', synopsis: 'A ascensão e queda de Jordan Belfort no mercado financeiro de Wall Street.' },
-      { id: 26, title: 'Sete Minutos Depois da Meia-Noite', year: 2016, genre: 'Drama', category: 'acervo', synopsis: 'Um garoto recebe visitas noturnas de um monstro que o ajuda a enfrentar o luto e a verdade.' },
-      { id: 27, title: 'O Jogo da Imitação', year: 2014, genre: 'Biografia', category: 'acervo', synopsis: 'Alan Turing lidera a equipe que tenta decifrar o código nazista Enigma na Segunda Guerra.' },
-      { id: 28, title: '007 - Contra Spectre', year: 2015, genre: 'Ação', category: 'acervo', synopsis: 'Uma mensagem enigmática leva James Bond a investigar uma organização secreta global.' },
-      { id: 29, title: '007 - Sem Tempo Para Morrer', year: 2021, genre: 'Ação', category: 'acervo', synopsis: 'Bond deixa a aposentadoria para enfrentar um vilão armado com uma nova tecnologia mortal.' },
-      { id: 30, title: 'Anna - O Perigo Tem Nome', year: 2019, genre: 'Ação', category: 'acervo', synopsis: 'Por trás da fachada de uma modelo está uma das assassinas mais perigosas do mundo.' },
-      { id: 31, title: 'Entre Montanhas', year: 2025, genre: 'Ação', category: 'acervo', synopsis: 'Dois atiradores de elite protegem lados opostos de um desfiladeiro secreto e misterioso.' },
-      { id: 32, title: 'Constantine', year: 2005, genre: 'Fantasia', category: 'acervo', synopsis: 'O exorcista John Constantine investiga a morte misteriosa da irmã gêmea de uma policial.' },
-      { id: 33, title: 'O Livro de Eli', year: 2010, genre: 'Ação', category: 'acervo', synopsis: 'Em um futuro pós-apocalíptico, um viajante solitário protege um livro sagrado vital.' },
-      { id: 34, title: 'Zumbilândia 1/2', year: 2009, genre: 'Comédia', category: 'acervo', synopsis: 'Sobreviventes cruzam os Estados Unidos infestados de zumbis seguindo regras práticas.' },
-      { id: 35, title: 'Naruto The Last', year: 2014, genre: 'Animação', category: 'acervo', synopsis: 'Naruto e seus amigos precisam impedir a queda da Lua e resgatar Hanabi.' },
-      { id: 36, title: 'Perdido em Marte', year: 2015, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Preso sozinho em Marte, um astronauta usa ciência para sobreviver até o resgate.' },
-      { id: 37, title: 'O Contador', year: 2016, genre: 'Ação', category: 'acervo', synopsis: 'Um gênio da matemática trabalha como contador para criminosos e esconde treinamento letal.' },
-      { id: 38, title: 'Amaldiçoada', year: 2016, genre: 'Suspense', category: 'acervo', synopsis: 'No Velho Oeste, uma mulher luta para proteger a filha de um reverendo implacável.' },
-      { id: 39, title: 'O Banqueiro', year: 2020, genre: 'Biografia', category: 'acervo', synopsis: 'Dois empresários negros nos anos 1960 criam um plano engenhoso para enfrentar o racismo no setor bancário.' },
-      { id: 40, title: 'Cães de Guerra', year: 2016, genre: 'Comédia', category: 'acervo', synopsis: 'Dois amigos fecham um contrato bilionário para fornecer armas ao exército americano.' },
-      { id: 41, title: 'Liga da Justiça Sombria: Guerra de Apokolips', year: 2020, genre: 'Animação', category: 'acervo', synopsis: 'Após a invasão de Darkseid, heróis sobreviventes unem forças para o contra-ataque final.' },
-      { id: 42, title: 'Alita: Anjo de Combate', year: 2019, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Uma ciborgue sem memória descobre habilidades extraordinárias de luta e pistas do seu passado.' },
-      { id: 43, title: 'Bastardos Inglórios', year: 2009, genre: 'Guerra', category: 'acervo', synopsis: 'Um esquadrão aliado e uma dona de cinema planejam ataques contra o alto comando nazista.' },
-      { id: 44, title: 'Jogador Nº 1', year: 2018, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Em 2045, um jovem participa de uma caça ao tesouro virtual dentro do universo OASIS.' },
-      { id: 45, title: 'Valerian e a Cidade dos Mil Planetas', year: 2017, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Agentes espaciais investigam uma ameaça no coração da estação intergaláctica Alpha.' },
-      { id: 46, title: 'Clube da Luta', year: 1999, genre: 'Drama', category: 'acervo', synopsis: 'Um trabalhador insone e um vendedor carismático fundam um clube clandestino de lutas.' },
-      { id: 47, title: 'O Preço do Amanhã', year: 2011, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Em um futuro onde o tempo é moeda, um operário luta para derrubar o sistema desigual.' },
-      { id: 48, title: 'Passageiros', year: 2016, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Dois passageiros acordam 90 anos cedo demais durante uma viagem espacial de 120 anos.' },
-      { id: 49, title: 'Sequência: Vingadores', year: 2012, genre: 'Heróis', category: 'acervo', synopsis: 'Os heróis mais poderosos da Terra se unem contra ameaças globais e cósmicas.' },
-      { id: 50, title: 'Sequência: Liga da Justiça', year: 2017, genre: 'Heróis', category: 'acervo', synopsis: 'Batman e Mulher-Maravilha recrutam meta-humanos para proteger a Terra.' },
-      { id: 51, title: 'Sequência: Matrix', year: 1999, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Um programador descobre que a realidade é uma simulação controlada por máquinas.' },
-      { id: 52, title: 'Sequência: Maze Runner', year: 2014, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Jovens sem memória tentam escapar de um labirinto mortal e desvendar uma conspiração.' },
-      { id: 53, title: 'Sequência: Anjos da Noite', year: 2003, genre: 'Ação', category: 'acervo', synopsis: 'Uma guerra secular e sombria entre vampiros e lobisomens Lycans.' },
-      { id: 54, title: 'Titanic', year: 1997, genre: 'Drama', category: 'acervo', synopsis: 'Um romance inesquecível a bordo da viagem inaugural do lendário transatlântico.' },
-      { id: 55, title: 'A Chegada', year: 2016, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Uma linguista tenta decifrar a comunicação de naves alienígenas para evitar uma guerra.' },
-      { id: 56, title: 'Dia D', year: 2026, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Uma corrida global em torno da revelação de contatos extraterrestres.' },
-      { id: 57, title: 'Missão de Sobrevivência', year: 2023, genre: 'Ação', category: 'acervo', synopsis: 'Um agente da CIA preso em território hostil precisa escapar até o ponto de extração.' },
-      { id: 58, title: 'Prometheus', year: 2012, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Uma expedição espacial busca os criadores da humanidade em uma lua distante.' },
-      { id: 59, title: 'Happy Feet: O Pinguim', year: 2006, genre: 'Animação', category: 'acervo', synopsis: 'Um pinguim sem dom para o canto conquista seu espaço com um talento incrível para o sapateado.' },
-      { id: 60, title: 'O Espetacular Homem-Aranha 2', year: 2014, genre: 'Heróis', category: 'acervo', synopsis: 'Peter Parker enfrenta Electro e segredos sobre seu passado enquanto protege Gwen.' },
-      { id: 61, title: 'Homem-Aranha: Sem Volta Para Casa', year: 2021, genre: 'Heróis', category: 'acervo', synopsis: 'Um feitiço quebrado abre o multiverso e traz vilões e aliados de outras realidades.' },
-      { id: 62, title: 'Homem-Aranha: Um Novo Dia', year: 2026, genre: 'Heróis', category: 'acervo', synopsis: 'Uma nova fase na vida de Peter Parker após o feitiço do esquecimento, enfrentando ameaças inéditas em Nova York.' },
-      { id: 63, title: 'Logan', year: 2017, genre: 'Heróis', category: 'acervo', synopsis: 'Em um futuro sombrio, um cansado Logan cuida de um debilitado Professor Xavier até encontrar uma jovem mutante.' },
-      { id: 64, title: 'A Grande Aposta', year: 2015, genre: 'Drama', category: 'acervo', synopsis: 'Quatro investidores preveem a crise imobiliária de 2008 e resolvem apostar contra os maiores bancos dos EUA.' },
-      { id: 65, title: 'A Grande Muralha', year: 2016, genre: 'Aventura', category: 'acervo', synopsis: 'Mercenários europeus na China antiga descobrem que a Grande Muralha foi construída para conter monstros lendários.' },
-      { id: 66, title: 'O Dia Depois de Amanhã', year: 2004, genre: 'Ação', category: 'acervo', synopsis: 'Um paleoclimatologista luta para salvar seu filho em meio a uma súbita nova era do gelo.' },
-      { id: 67, title: 'Sequência: Planeta dos Macacos', year: 2011, genre: 'Ficção Científica', category: 'acervo', synopsis: 'A ascensão de César e a emocionante disputa pela liderança da Terra entre humanos e primatas inteligentes.' },
-      { id: 68, title: 'Ilha do Medo', year: 2010, genre: 'Suspense', category: 'acervo', synopsis: 'Dois agentes investigam o misterioso desaparecimento de uma paciente em um hospital psiquiátrico isolado.' },
-      { id: 69, title: 'Lendas do Crime', year: 2015, genre: 'Crime', category: 'acervo', synopsis: 'A ascensão dos gêmeos Reggie e Ronnie Kray no submundo do crime em Londres nos anos 1960.' },
-      { id: 70, title: 'A Caverna (2017)', year: 2017, genre: 'Suspense', category: 'acervo', synopsis: 'Um grupo de amigos fica preso em uma rede de cavernas onde o tempo passa de maneira inexplicavelmente rápida.' },
-      { id: 71, title: 'Tenet', year: 2020, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Um agente secreto mergulha no mundo da espionagem internacional e inversão temporal.' },
-      { id: 72, title: '300', year: 2006, genre: 'Épico', category: 'acervo', synopsis: 'O Rei Leônidas e 300 espartanos enfrentam o gigantesco exército persa de Xerxes nas Termópilas.' },
-      { id: 73, title: 'O Ilusionista', year: 2006, genre: 'Suspense', category: 'acervo', synopsis: 'Na Viena do início do século XX, um mágico usa suas habilidades para reconquistar um amor impossível.' },
-      { id: 74, title: 'Ad Astra', year: 2019, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Um astronauta viaja aos confins do sistema solar em busca do pai desaparecido.' },
-      { id: 75, title: '2012', year: 2009, genre: 'Ação', category: 'acervo', synopsis: 'Quando cataclismos globais anunciam o fim dos tempos, um pai luta para levar sua família às arcas.' },
-      { id: 76, title: 'Gente Grande 1/2', year: 2010, genre: 'Comédia', category: 'acervo', synopsis: 'Cinco amigos de infância se reúnem com suas famílias para finais de semana repletos de risadas.' },
-      { id: 77, title: 'Sequência: Godzilla', year: 2014, genre: 'Ação', category: 'acervo', synopsis: 'A batalha titânica dos monstros ancestrais pela supremacia na Terra, com Godzilla no centro.' },
-      { id: 78, title: 'Truque de Mestre 1/2', year: 2013, genre: 'Suspense', category: 'acervo', synopsis: 'Quatro mágicos realizam assaltos espetaculares ao vivo enquanto desafiam o FBI.' },
-      { id: 79, title: 'Oblivion', year: 2013, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Um técnico de manutenção na Terra pós-apocalíptica questiona sua realidade após resgatar uma sobrevivente.' },
-      { id: 80, title: 'Guerra dos Mundos', year: 2005, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Um pai luta para proteger seus filhos durante uma invasão alienígena repentina e devastadora.' },
-      { id: 81, title: 'Sequência: Resident Evil', year: 2002, genre: 'Ação', category: 'acervo', synopsis: 'Alice enfrenta hordas de mortos-vivos e armas biológicas enquanto combate a Umbrella Corporation.' },
-      { id: 82, title: 'No Limite do Amanhã', year: 2014, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Um oficial fica preso em um loop temporal, revivendo o mesmo dia de batalha contra alienígenas.' },
-      { id: 83, title: 'Gigantes de Aço', year: 2011, genre: 'Ação', category: 'acervo', synopsis: 'Num futuro onde robôs lutam boxe, um ex-pugilista e seu filho treinam um robô descartado.' },
-      { id: 84, title: 'Depois da Terra', year: 2013, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Após um pouso forçado numa Terra abandonada há mil anos, um jovem precisa salvar seu pai ferido.' },
-      { id: 85, title: 'Batman: O Cavaleiro das Trevas', year: 2008, genre: 'Heróis', category: 'acervo', synopsis: 'Batman enfrenta seu maior teste psicológico quando o anárquico Coringa mergulha Gotham no caos.' },
-      { id: 86, title: 'The Batman', year: 2022, genre: 'Heróis', category: 'acervo', synopsis: 'Em seu segundo ano combatendo o crime, Batman investiga uma série de crimes enigmáticos do Charada.' },
-      { id: 87, title: 'Sequência: Transformers', year: 2007, genre: 'Ação', category: 'acervo', synopsis: 'Autobots e Decepticons trazem sua guerra intergaláctica para a Terra em batalhas explosivas.' },
-      { id: 88, title: 'Onde Está Segunda', year: 2017, genre: 'Ficção Científica', category: 'acervo', synopsis: 'Sete irmãs gêmeas se revezam usando a mesma identidade até uma delas desaparecer.' },
+      { id: 1, title: "Interstelar", year: 2014, genre: "Ficção Científica", category: "acervo", synopsis: "Em um futuro em que a Terra se torna inabitável, uma equipe de exploradores viaja por um buraco de minhoca em busca de um novo lar para a humanidade." },
+      { id: 2, title: "Sempre Ao Seu Lado", year: 2009, genre: "Drama", category: "acervo", synopsis: "A história real de Hachiko, um cão leal que continuou esperando seu dono na estação de trem todos os dias por anos." },
+      { id: 3, title: "Guerra Mundial Z", year: 2013, genre: "Ação / Suspense", category: "acervo", synopsis: "O ex-investigador da ONU Gerry Lane corre contra o tempo ao redor do mundo para deter uma pandemia zumbi devastadora." },
+      { id: 4, title: "A Procura Da Felicidade", year: 2006, genre: "Drama", category: "acervo", synopsis: "Um pai solteiro enfrenta dificuldades financeiras extremas enquanto luta para conquistar uma vaga de estágio e dar um futuro melhor ao filho." },
+      { id: 5, title: "Mad Max: Estrada da Fúria", year: 2015, genre: "Ação", category: "acervo", synopsis: "Em um deserto pós-apocalíptico, Max se une a Furiosa em uma fuga alucinante contra um tirano implacável." },
+      { id: 6, title: "Sniper Americano", year: 2014, genre: "Guerra / Drama", category: "acervo", synopsis: "A trajetória de Chris Kyle, o atirador de elite mais letal da história militar dos EUA, e o peso da guerra em sua vida pessoal." },
+      { id: 7, title: "Eu Sou a Lenda", year: 2007, genre: "Ficção Científica", category: "acervo", synopsis: "Após um vírus dizimar a população, um cientista é o único sobrevivente em Nova York e busca desesperadamente por uma cura." },
+      { id: 8, title: "Blade Runner 2049", year: 2017, genre: "Ficção Científica", category: "acervo", synopsis: "Um novo Blade Runner descobre um segredo enterrado há muito tempo que pode mergulhar o que resta da sociedade no caos." },
+      { id: 9, title: "Duna 1/2", year: 2021, genre: "Ficção Científica", category: "acervo", synopsis: "Paul Atreides viaja para o planeta mais perigoso do universo para garantir o futuro de sua família e de seu povo." },
+      { id: 10, title: "Watchmen - O Filme", year: 2009, genre: "Ação / Heróis", category: "acervo", synopsis: "Em um 1985 alternativo, quando um ex-herói é assassinado, Rorschach investiga uma conspiração que ameaça toda a humanidade." },
+      { id: 11, title: "The Odyssey", year: 2026, genre: "Épico / Aventura", category: "acervo", synopsis: "A jornada épica de Odisseu enfrentando monstros e deuses para retornar ao lar após a Guerra de Troia." },
+      { id: 12, title: "A Origem", year: 2010, genre: "Ficção Científica", category: "acervo", synopsis: "Dom Cobb invade os sonhos das pessoas para roubar segredos, mas recebe uma última missão: plantar uma ideia na mente de um alvo." },
+      { id: 13, title: "Oppenheimer", year: 2023, genre: "Biografia / Drama", category: "acervo", synopsis: "A história do físico J. Robert Oppenheimer e seu papel central no desenvolvimento da primeira bomba atômica." },
+      { id: 14, title: "Imortais", year: 2011, genre: "Fantasia / Ação", category: "acervo", synopsis: "Teseu é escolhido por Zeus para liderar a luta contra o cruel rei Hipérion, que busca libertar os Titãs." },
+      { id: 15, title: "Corações de Ferro", year: 2014, genre: "Guerra / Ação", category: "acervo", synopsis: "Nos últimos dias da Segunda Guerra Mundial, um sargento comanda uma tripulação de tanque em uma missão quase impossível." },
+      { id: 16, title: "Tróia", year: 2004, genre: "Épico / Ação", category: "acervo", synopsis: "Inspirado na Ilíada, o filme narra a lendária Guerra de Troia e o destino do invencível guerreiro Aquiles." },
+      { id: 17, title: "O Curioso Caso de Benjamin Button", year: 2008, genre: "Drama / Fantasia", category: "acervo", synopsis: "Um homem nasce com a aparência de um idoso e rejuvenesce conforme os anos passam, vivendo uma história de amor única." },
+      { id: 18, title: "Sequência: Avatar", year: 2009, genre: "Ficção Científica", category: "acervo", synopsis: "No exuberante planeta Pandora, um ex-fuzileiro se vê dividido entre seguir ordens humanas e proteger o mundo dos Na'vi." },
+      { id: 19, title: "Peaky Blinders: O Homem Imortal", year: 2026, genre: "Crime / Drama", category: "acervo", synopsis: "A continuação épica da saga de Tommy Shelby durante os tempos turbulentos da Segunda Guerra Mundial." },
+      { id: 20, title: "F1 - O Filme", year: 2025, genre: "Ação / Esporte", category: "acervo", synopsis: "Um veterano piloto retorna às pistas da Fórmula 1 para orientar um jovem talento e salvar uma equipe." },
+      { id: 21, title: "O Irlandês", year: 2019, genre: "Crime / Drama", category: "acervo", synopsis: "Um assassino de aluguel da máfia relembra sua vida, suas lealdades e o desaparecimento de Jimmy Hoffa." },
+      { id: 22, title: "O Pior Vizinho do Mundo", year: 2022, genre: "Drama / Comédia", category: "acervo", synopsis: "Um viúvo rabugento tem sua rotina transformada quando uma família jovem e animada se muda para a casa ao lado." },
+      { id: 23, title: "Lucy", year: 2014, genre: "Ação / Ficção", category: "acervo", synopsis: "Após entrar em contato com uma droga experimental, Lucy desenvolve capacidades cerebrais sobre-humanas." },
+      { id: 24, title: "O Regresso", year: 2015, genre: "Aventura / Drama", category: "acervo", synopsis: "Dado como morto após o ataque de um urso, um caçador luta para sobreviver no inverno brutal em busca de vingança." },
+      { id: 25, title: "O Lobo de Wall Street", year: 2013, genre: "Biografia / Comédia", category: "acervo", synopsis: "A ascensão meteórica e a queda extravagante do corretor Jordan Belfort no mercado financeiro de Nova York." },
+      { id: 26, title: "Sete Minutos Depois da Meia-Noite", year: 2016, genre: "Drama / Fantasia", category: "acervo", synopsis: "Um garoto recebe a visita noturna de uma árvore gigante que lhe conta histórias para ajudá-lo a enfrentar a realidade." },
+      { id: 27, title: "O Jogo da Imitação", year: 2014, genre: "Biografia / Drama", category: "acervo", synopsis: "Durante a Segunda Guerra Mundial, o matemático Alan Turing lidera a equipe que tenta decifrar o código nazista Enigma." },
+      { id: 28, title: "007 - Contra Spectre", year: 2015, genre: "Ação / Espionagem", category: "acervo", synopsis: "Uma mensagem enigmática do passado leva James Bond a descobrir a sinistra organização criminosa Spectre." },
+      { id: 29, title: "007 - Sem Tempo Para Morrer", year: 2021, genre: "Ação / Espionagem", category: "acervo", synopsis: "Bond deixa a aposentadoria para enfrentar um vilão armado com uma nova e perigosa tecnologia biológica." },
+      { id: 30, title: "Anna - O Perigo Tem Nome", year: 2019, genre: "Ação / Suspense", category: "acervo", synopsis: "Por trás da beleza de uma modelo parisiense esconde-se uma das assassinas mais letais e temidas do mundo." },
+      { id: 31, title: "Entre Montanhas", year: 2025, genre: "Ação / Suspense", category: "acervo", synopsis: "Dois agentes de elite ficam posicionados em torres opostas de um desfiladeiro misterioso e descobrem o segredo que ele guarda." },
+      { id: 32, title: "Constantine", year: 2005, genre: "Fantasia / Ação", category: "acervo", synopsis: "O ocultista John Constantine investiga um suicídio misterioso em meio a uma guerra silenciosa entre anjos e demônios." },
+      { id: 33, title: "O Livro de Eli", year: 2010, genre: "Ação / Ficção", category: "acervo", synopsis: "Um viajante solitário atravessa uma América devastada protegendo um livro sagrado que pode salvar a humanidade." },
+      { id: 34, title: "Zumbilândia 1/2", year: 2009, genre: "Comédia / Ação", category: "acervo", synopsis: "Sobreviventes improváveis se unem em uma viagem caótica pelos EUA seguindo regras curiosas para fugir dos zumbis." },
+      { id: 35, title: "Naruto The Last", year: 2014, genre: "Animação / Ação", category: "acervo", synopsis: "Com a Lua se aproximando da Terra, Naruto precisa salvar Hanabi e encarar seus verdadeiros sentimentos por Hinata." },
+      { id: 36, title: "Perdido em Marte", year: 2015, genre: "Ficção Científica", category: "acervo", synopsis: "Deixado para trás em Marte após uma tempestade, o astronauta Mark Watney usa ciência e bom humor para sobreviver." },
+      { id: 37, title: "O Contador", year: 2016, genre: "Ação / Suspense", category: "acervo", synopsis: "Um gênio da matemática com habilidades letais trabalha secretamente como contador para organizações perigosas." },
+      { id: 38, title: "Amaldiçoada", year: 2024, genre: "Suspense / Terror", category: "acervo", synopsis: "Uma decisão cruel em um posto avançado de pesca no inverno desencadeia consequências sinistras e sobrenaturais." },
+      { id: 39, title: "O Banqueiro", year: 2020, genre: "Drama / Biografia", category: "acervo", synopsis: "Dois empreendedores negros nos anos 1960 elaboram um plano ousado para ajudar famílias afro-americanas a comprar imóveis." },
+      { id: 40, title: "Cães de Guerra", year: 2016, genre: "Comédia / Crime", category: "acervo", synopsis: "Dois jovens aproveitam uma brecha governamental para fechar contratos multimilionários de venda de armas." },
+      { id: 41, title: "Liga da Justiça Sombria: Guerra de Apokolips", year: 2020, genre: "Animação / Heróis", category: "acervo", synopsis: "Após uma derrota devastadora para Darkseid, os heróis restantes se unem em uma última e desesperada batalha." },
+      { id: 42, title: "Alita: Anjo de Combate", year: 2019, genre: "Ficção Científica", category: "acervo", synopsis: "Uma ciborgue é reativada em um futuro distópico e descobre um passado extraordinário cheio de combates." },
+      { id: 43, title: "Bastardos Inglórios", year: 2009, genre: "Guerra / Drama", category: "acervo", synopsis: "Na França ocupada, um grupo de soldados planeja um ataque audacioso contra a cúpula nazista em uma estreia de cinema." },
+      { id: 44, title: "Jogador Nº 1", year: 2018, genre: "Ficção Científica", category: "acervo", synopsis: "Em um mundo virtual chamado OASIS, um jovem entra em uma corrida repleta de referências pop pelo controle do jogo." },
+      { id: 45, title: "Valerian e a Cidade dos Mil Planetas", year: 2017, genre: "Ficção Científica", category: "acervo", synopsis: "Os agentes espaciais Valerian e Laureline investigam uma ameaça misteriosa na gigantesca metrópole galáctica Alpha." },
+      { id: 46, title: "Clube da Luta", year: 1999, genre: "Drama / Suspense", category: "acervo", synopsis: "Um homem insatisfeito com a vida corporativa cria um clube secreto de luta com o carismático Tyler Durden." },
+      { id: 47, title: "O Preço do Amanhã", year: 2011, genre: "Ficção Científica", category: "acervo", synopsis: "Em uma sociedade onde o tempo é a única moeda, um homem acusado injustamente luta para quebrar o sistema." },
+      { id: 48, title: "Passageiros", year: 2016, genre: "Ficção / Romance", category: "acervo", synopsis: "Dois passageiros de uma nave interestelar acordam 90 anos antes do previsto e descobrem uma falha que ameaça a todos." },
+      { id: 49, title: "Sequência: Vingadores", year: 2019, genre: "Ação / Heróis", category: "acervo", synopsis: "Os heróis mais poderosos da Terra se reúnem para reverter os estragos causados por Thanos." },
+      { id: 50, title: "Sequência: Liga da Justiça", year: 2021, genre: "Ação / Heróis", category: "acervo", synopsis: "Batman e Mulher-Maravilha recrutam uma equipe de meta-humanos para defender o planeta de uma invasão alienígena." },
+      { id: 51, title: "Sequência: Matrix", year: 1999, genre: "Ficção Científica", category: "acervo", synopsis: "Um programador descobre que a realidade é uma simulação criada por máquinas e se junta à resistência." },
+      { id: 52, title: "Sequência: Maze Runner", year: 2014, genre: "Ação / Ficção", category: "acervo", synopsis: "Thomas acorda sem memória dentro de um labirinto gigante cercado por jovens que tentam encontrar uma saída." },
+      { id: 53, title: "Sequência: Anjos da Noite", year: 2003, genre: "Ação / Fantasia", category: "acervo", synopsis: "Selene, uma guerreira vampira, se envolve no conflito secular entre vampiros e lobisomens." },
+      { id: 54, title: "Titanic", year: 1997, genre: "Drama / Romance", category: "acervo", synopsis: "Um amor proibido floresce entre Jack e Rose a bordo da viagem inaugural do lendário transatlântico." },
+      { id: 55, title: "A Chegada", year: 2016, genre: "Ficção Científica", category: "acervo", synopsis: "Uma linguista é recrutada pelo governo para decifrar o idioma de misteriosas naves alienígenas." },
+      { id: 56, title: "Dia D", year: 1998, genre: "Guerra / Drama", category: "acervo", synopsis: "Durante o desembarque na Normandia, um capitão lidera um esquadrão atrás das linhas inimigas para resgatar um soldado." },
+      { id: 57, title: "Missão de Sobrevivência", year: 2023, genre: "Ação / Suspense", category: "acervo", synopsis: "Um agente disfarçado da CIA e seu tradutor precisam escapar de território hostil após terem sua identidade exposta." },
+      { id: 58, title: "Prometheus", year: 2012, genre: "Ficção Científica", category: "acervo", synopsis: "Uma equipe científica segue pistas sobre a origem da humanidade até uma lua distante, onde encontra perigos mortais." },
+      { id: 59, title: "Happy Feet: O Pinguim", year: 2006, genre: "Animação / Família", category: "acervo", synopsis: "Em um mundo onde pinguins encontram sua alma gêmea cantando, Mano nasce sem voz musical, mas com um talento incrível para sapatear." },
+      { id: 60, title: "O Espetacular Homem-Aranha 2", year: 2014, genre: "Ação / Heróis", category: "acervo", synopsis: "Peter Parker enfrenta o poderoso Electro enquanto tenta equilibrar sua vida e proteger quem ama." },
+      { id: 61, title: "Homem-Aranha: Sem Volta Para Casa", year: 2021, genre: "Ação / Heróis", category: "acervo", synopsis: "Com sua identidade revelada, Peter pede ajuda ao Doutor Estranho, mas um feitiço quebrado abre o multiverso." },
+      { id: 62, title: "Homem-Aranha: Um Novo Dia", year: 2026, genre: "Ação / Heróis", category: "acervo", synopsis: "Um novo capítulo na vida de Peter Parker após os eventos que apagaram sua memória da mente do mundo." },
+      { id: 63, title: "Logan", year: 2017, genre: "Ação / Drama", category: "acervo", synopsis: "Em um futuro sombrio, um cansado Wolverine precisa proteger uma jovem mutante perseguida por forças implacáveis." },
+      { id: 64, title: "A Grande Aposta", year: 2015, genre: "Drama / Biografia", category: "acervo", synopsis: "Um grupo de investidores excêntricos prevê o colapso do mercado imobiliário americano antes da crise de 2008." },
+      { id: 65, title: "A Grande Muralha", year: 2016, genre: "Ação / Fantasia", category: "acervo", synopsis: "Mercenários europeus se unem a um exército secreto na China para defender a Muralha contra hordas de monstros." },
+      { id: 66, title: "O Dia Depois de Amanhã", year: 2004, genre: "Ficção / Ação", category: "acervo", synopsis: "Mudanças climáticas extremas mergulham o planeta em uma nova era do gelo, forçando um pai a atravessar a tempestade pelo filho." },
+      { id: 67, title: "Sequência: Planeta dos Macacos", year: 2017, genre: "Ficção Científica", category: "acervo", synopsis: "César lidera seu povo em uma luta épica pela sobrevivência e pela liderança do planeta." },
+      { id: 68, title: "Ilha do Medo", year: 2010, genre: "Suspense / Mistério", category: "acervo", synopsis: "Um detetive investiga o desaparecimento de uma paciente em um hospital psiquiátrico isolado em uma ilha." },
+      { id: 69, title: "Lendas do Crime", year: 2015, genre: "Crime / Drama", category: "acervo", synopsis: "A história real dos gêmeos Reggie e Ronnie Kray, que dominaram o submundo do crime em Londres nos anos 1960." },
+      { id: 70, title: "A Caverna (2017)", year: 2017, genre: "Suspense / Aventura", category: "acervo", synopsis: "Uma expedição subterrânea se transforma em luta desesperada pela sobrevivência nas profundezas escuras." },
+      { id: 71, title: "Tenet", year: 2020, genre: "Ficção Científica", category: "acervo", synopsis: "Um agente secreto utiliza a inversão do fluxo do tempo para impedir a Terceira Guerra Mundial." },
+      { id: 72, title: "300", year: 2006, genre: "Ação / Épico", category: "acervo", synopsis: "O rei Leônidas lidera 300 guerreiros espartanos contra o gigantesco exército persa na Batalha das Termópilas." },
+      { id: 73, title: "O Ilusionista", year: 2006, genre: "Mistério / Drama", category: "acervo", synopsis: "Na Viena do início do século XX, um mágico talentoso usa suas ilusões para desafiar um príncipe tirano." },
+      { id: 74, title: "Ad Astra", year: 2019, genre: "Ficção Científica", category: "acervo", synopsis: "Um astronauta viaja até os confins do sistema solar para encontrar seu pai desaparecido e salvar a Terra." },
+      { id: 75, title: "2012", year: 2009, genre: "Ação / Ficção", category: "acervo", synopsis: "Quando uma série de cataclismos globais ameaça o fim do mundo, uma família luta para alcançar arcas de sobrevivência." },
+      { id: 76, title: "Gente Grande 1/2", year: 2010, genre: "Comédia", category: "acervo", synopsis: "Cinco amigos de infância se reúnem com suas famílias para passar um feriado inesquecível à beira do lago." },
+      { id: 77, title: "Sequência: Godzilla", year: 2019, genre: "Ação / Ficção", category: "acervo", synopsis: "A agência Monarch enfrenta o despertar de titãs lendários enquanto Godzilla luta pela supremacia." },
+      { id: 78, title: "Truque de Mestre 1/2", year: 2013, genre: "Suspense / Crime", category: "acervo", synopsis: "Quatro ilusionistas realizam assaltos bancários espetaculares durante seus shows, desafiando o FBI." },
+      { id: 79, title: "Oblivion", year: 2013, genre: "Ficção Científica", category: "acervo", synopsis: "Um técnico de manutenção em uma Terra pós-apocalíptica faz uma descoberta que questiona tudo o que ele acreditava." },
+      { id: 80, title: "Guerra dos Mundos", year: 2005, genre: "Ficção / Ação", category: "acervo", synopsis: "Um pai luta para proteger seus dois filhos durante uma invasão alienígena súbita e devastadora." },
+      { id: 81, title: "Sequência: Resident Evil", year: 2002, genre: "Ação / Terror", category: "acervo", synopsis: "Alice acorda sem memória em uma mansão e precisa enfrentar zumbis e armas biológicas criadas pela Umbrella." },
+      { id: 82, title: "No Limite do Amanhã", year: 2014, genre: "Ficção / Ação", category: "acervo", synopsis: "Um soldado preso em um loop temporal revive o mesmo dia de batalha contra alienígenas, ficando mais letal a cada tentativa." },
+      { id: 83, title: "Gigantes de Aço", year: 2011, genre: "Ação / Drama", category: "acervo", synopsis: "Em um futuro onde robôs lutam boxe no lugar de humanos, um ex-lutador e seu filho constroem um campeão improvável." },
+      { id: 84, title: "Depois da Terra", year: 2013, genre: "Ficção Científica", category: "acervo", synopsis: "Após um pouso forçado em uma Terra abandonada há mil anos, um jovem precisa atravessar a selva hostil para salvar seu pai." },
+      { id: 85, title: "Batman: O Cavaleiro das Trevas", year: 2008, genre: "Ação / Heróis", category: "acervo", synopsis: "Batman enfrenta seu teste mais difícil quando o caótico Coringa mergulha Gotham City em uma espiral de anarquia." },
+      { id: 86, title: "The Batman", year: 2022, genre: "Crime / Heróis", category: "acervo", synopsis: "Em seu segundo ano combatendo o crime, Batman investiga a corrupção em Gotham seguindo as pistas do Charada." },
+      { id: 87, title: "Sequência: Transformers", year: 2007, genre: "Ação / Ficção", category: "acervo", synopsis: "Um adolescente se vê no meio de uma guerra ancestral entre os heroicos Autobots e os implacáveis Decepticons." },
+      { id: 88, title: "Onde Está Segunda", year: 2017, genre: "Ficção / Suspense", category: "acervo", synopsis: "Em um mundo com política de filho único, sete irmãs gêmeas dividem uma identidade até que uma delas desaparece." },
+      { id: 89, title: "Assassin's Creed", year: 2016, genre: "Ação / Fantasia", category: "nostalgia", synopsis: "Por meio de tecnologia revolucionária, Callum Lynch revive as memórias de seu ancestral assassino na Espanha do século XV." },
+      { id: 90, title: "Fúria de Titãs 1/2", year: 2010, genre: "Fantasia / Ação", category: "nostalgia", synopsis: "Perseu, semideus criado por humanos, lidera uma expedição perigosa para impedir o domínio de Hades sobre a Terra." },
+      { id: 91, title: "Superman Vs A Liga", year: 2017, genre: "Ação / Heróis", category: "nostalgia", synopsis: "Confrontos épicos e a união dos maiores heróis da DC diante de ameaças colossais." },
+      { id: 92, title: "A Lenda de Beowulf", year: 2007, genre: "Fantasia / Ação", category: "nostalgia", synopsis: "O lendário guerreiro Beowulf enfrenta o temível monstro Grendel e descobre um segredo que testará sua honra." },
+      { id: 93, title: "As Aventuras de Pi", year: 2012, genre: "Aventura / Drama", category: "nostalgia", synopsis: "Após um naufrágio, um jovem indiano sobrevive à deriva no oceano em um bote acompanhado por um tigre-de-bengala." },
+      { id: 94, title: "A Lenda dos Guardiões", year: 2010, genre: "Animação / Fantasia", category: "nostalgia", synopsis: "Uma jovem coruja embarca em uma jornada mágica para encontrar os lendários Guardiões de Ga'Hoole." },
+      { id: 95, title: "Vingança Entre Assassinos", year: 2009, genre: "Ação", category: "nostalgia", synopsis: "Um ninja renegado se volta contra o clã secreto que o treinou em uma batalha repleta de ação e vingança." },
+      { id: 96, title: "Cavalo de Guerra", year: 2011, genre: "Drama / Guerra", category: "nostalgia", synopsis: "A comovente amizade entre um jovem e seu cavalo Joey em meio aos horrores da Primeira Guerra Mundial." },
+      { id: 97, title: "Ponte Para Terabítia", year: 2007, genre: "Drama / Fantasia", category: "nostalgia", synopsis: "Dois amigos criam o reino mágico de Terabítia na floresta para escapar dos desafios da vida real." },
+      { id: 98, title: "A Bússola de Ouro", year: 2007, genre: "Fantasia / Aventura", category: "nostalgia", synopsis: "Em um universo paralelo, a jovem Lyra viaja ao extremo norte para resgatar crianças desaparecidas." },
+      { id: 99, title: "Lutador de Rua", year: 1994, genre: "Ação", category: "nostalgia", synopsis: "Guerreiros de todo o mundo se enfrentam para deter os planos de dominação do tirano M. Bison." },
+      { id: 100, title: "Eragon", year: 2006, genre: "Fantasia / Aventura", category: "nostalgia", synopsis: "Um jovem fazendeiro encontra um ovo misterioso do qual nasce uma dragão, transformando-o em um Cavaleiro." },
+      { id: 101, title: "O 5º Comando", year: 2016, genre: "Ficção / Ação", category: "nostalgia", synopsis: "Após quatro ondas de ataques alienígenas devastarem a Terra, uma adolescente busca salvar seu irmão mais novo." },
+      { id: 102, title: "Mundos Opostos", year: 2012, genre: "Romance / Ficção", category: "nostalgia", synopsis: "Em dois planetas gêmeos com gravidades opostas, um jovem desafia as leis da física para reencontrar seu amor." },
+      { id: 103, title: "Spirit: O Corcel Indomável", year: 2002, genre: "Animação / Aventura", category: "nostalgia", synopsis: "Um cavalo selvagem luta bravamente por sua liberdade nas planícies do Velho Oeste americano." },
+      { id: 104, title: "A Teoria de Tudo", year: 2014, genre: "Biografia / Drama", category: "nostalgia", synopsis: "A inspiradora trajetória do astrofísico Stephen Hawking e sua história de amor com Jane Wilde." }
+    ].map(m => ({ ...m, posterFile: `capas/${slugify(m.title)}.jpg` }));
 
-      // === Nostalgia (16 filmes) ===
-      { id: 89, title: "Assassin's Creed", year: 2016, genre: 'Ação', category: 'nostalgia', synopsis: 'Callum Lynch revive as memórias de seu ancestral assassino na Espanha do século XV.' },
-      { id: 90, title: 'Fúria de Titãs 1/2', year: 2010, genre: 'Fantasia', category: 'nostalgia', synopsis: 'Perseu enfrenta monstros mitológicos como a Medusa e o Kraken para salvar a humanidade.' },
-      { id: 91, title: 'Superman Vs A Liga', year: 2012, genre: 'Animação', category: 'nostalgia', synopsis: 'O Homem de Aço e a Liga da Justiça enfrentam ameaças cósmicas de proporções épicas.' },
-      { id: 92, title: 'A Lenda de Beowulf', year: 2007, genre: 'Fantasia', category: 'nostalgia', synopsis: 'O guerreiro Beowulf enfrenta o temível monstro Grendel em uma saga de glória e maldição.' },
-      { id: 93, title: 'As Aventuras de Pi', year: 2012, genre: 'Aventura', category: 'nostalgia', synopsis: 'Após um naufrágio, um jovem sobrevive à deriva no Pacífico junto a um tigre-de-bengala.' },
-      { id: 94, title: 'A Lenda dos Guardiões', year: 2010, genre: 'Animação', category: 'nostalgia', synopsis: 'Uma jovem coruja sonha em se juntar aos Guardiões de Ga\'Hoole para proteger seu reino.' },
-      { id: 95, title: 'Vingança Entre Assassinos', year: 2009, genre: 'Ação', category: 'nostalgia', synopsis: 'Um ex-agente das forças especiais sai da aposentadoria para resgatar seu mentor.' },
-      { id: 96, title: 'Cavalo de Guerra', year: 2011, genre: 'Drama', category: 'nostalgia', synopsis: 'A jornada de um jovem e seu cavalo Joey, separados durante a Primeira Guerra Mundial.' },
-      { id: 97, title: 'Ponte Para Terabítia', year: 2007, genre: 'Fantasia', category: 'nostalgia', synopsis: 'Dois amigos criam um reino mágico secreto na floresta onde podem escapar da realidade.' },
-      { id: 98, title: 'A Bússola de Ouro', year: 2007, genre: 'Fantasia', category: 'nostalgia', synopsis: 'Em um mundo paralelo, Lyra parte para o norte em uma jornada para salvar seu melhor amigo.' },
-      { id: 99, title: 'Lutador de Rua', year: 2009, genre: 'Ação', category: 'nostalgia', synopsis: 'Um jovem lutador entra no perigoso circuito de lutas clandestinas em Nova York.' },
-      { id: 100, title: 'Eragon', year: 2006, genre: 'Fantasia', category: 'nostalgia', synopsis: 'Um jovem encontra um ovo de dragão e se torna o último Cavaleiro do Dragão.' },
-      { id: 101, title: 'O 5º Comando', year: 2008, genre: 'Ação', category: 'nostalgia', synopsis: 'Um grupo de elite enfrenta missões arriscadas e traições pela sobrevivência.' },
-      { id: 102, title: 'Mundos Opostos', year: 2012, genre: 'Ficção Científica', category: 'nostalgia', synopsis: 'Em dois planetas gêmeos com gravidades opostas, um casal desafia as leis da física pelo amor.' },
-      { id: 103, title: 'Spirit: O Corcel Indomável', year: 2002, genre: 'Animação', category: 'nostalgia', synopsis: 'Um cavalo selvagem luta para manter sua liberdade no coração do Velho Oeste.' },
-      { id: 104, title: 'A Teoria de Tudo', year: 2014, genre: 'Biografia', category: 'nostalgia', synopsis: 'A inspiradora história de amor e superação entre Stephen Hawking e Jane Wilde.' }
-    ].map(m => ({ ...m, posterFile: slugifyPosterFile(m.title) }));
+    const INITIAL_TOP10 = [1, 3, 6, 2, 8, 5, 10, 4, 50, 65];
 
-    const state = {
+    let state = {
       movies: [],
-      reviews: {},
-      posters: {},
       top10: [],
-      activeTab: 'acervo',
-      searchOpen: false,
-      editingMovieId: null,
-      newMoviePosterData: null,
-      draggedIndex: null
+      reviews: {},
+      customCovers: {}
     };
-
-    function getPosterStyle(movie) {
-      let hash = movie.id * 2654435761;
-      for (let i = 0; i < movie.title.length; i++) {
-        hash = ((hash << 5) - hash + movie.title.charCodeAt(i)) >>> 0;
-      }
-      const h1 = hash % 360;
-      const h2 = (h1 + 38 + (hash % 44)) % 360;
-      const h3 = (h2 + 42 + ((hash >> 4) % 50)) % 360;
-      const angle = 125 + (hash % 55);
-      const cx = 18 + (hash % 64);
-      const cy = 16 + ((hash >> 3) % 44);
-
-      return {
-        bg: `linear-gradient(${angle}deg, hsl(${h1}, 78%, 94%) 0%, hsl(${h2}, 72%, 91%) 52%, hsl(${h3}, 80%, 96%) 100%)`,
-        orb1: `radial-gradient(circle at ${cx}% ${cy}%, hsla(${h1}, 82%, 76%, 0.42) 0%, transparent 62%)`,
-        orb2: `radial-gradient(circle at ${100 - cx}% ${84 - (cy * 0.4)}%, hsla(${h2}, 78%, 74%, 0.34) 0%, transparent 58%)`,
-        accentColor: `hsl(${h1}, 42%, 34%)`
-      };
-    }
-
-    function renderFallbackInner(movie) {
-      const s = getPosterStyle(movie);
-      const titleClass = movie.title.length > 26
-        ? 'text-[11px] leading-snug'
-        : movie.title.length > 15
-          ? 'text-[13px] leading-tight'
-          : 'text-[15px] leading-tight';
-
-      return `
-        <div class="absolute inset-0 flex flex-col justify-between p-3.5 select-none overflow-hidden" style="background: ${s.bg};">
-          <div class="absolute inset-0 pointer-events-none" style="background: ${s.orb1}, ${s.orb2};"></div>
-          <div class="relative z-10 flex items-center justify-between text-[8px] font-semibold uppercase tracking-[0.14em]" style="color: ${s.accentColor}; opacity: 0.78;">
-            <span class="truncate pr-1">${escapeHTML(movie.genre)}</span>
-            <span class="tabular-nums shrink-0">${movie.year || ''}</span>
-          </div>
-          <div class="relative z-10 my-auto text-center px-0.5">
-            <h4 class="${titleClass} font-bold tracking-tight text-ink line-clamp-3">
-              ${escapeHTML(movie.title)}
-            </h4>
-          </div>
-          <div class="relative z-10 flex justify-center">
-            <span class="w-7 h-[2px] rounded-full" style="background: ${s.accentColor}; opacity: 0.28;"></span>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderPosterHTML(movie) {
-      const manualPoster = state.posters[movie.id];
-      const filePoster = movie.posterFile || slugifyPosterFile(movie.title);
-
-      if (manualPoster) {
-        return `<img src="${manualPoster}" alt="${escapeHTML(movie.title)}" />`;
-      }
-
-      return `
-        ${renderFallbackInner(movie)}
-        <img
-          src="${escapeHTML(filePoster)}"
-          alt="${escapeHTML(movie.title)}"
-          loading="lazy"
-          onerror="this.remove()"
-        />
-      `;
-    }
-
-    function compressImageToDataURL(file, maxWidth = 420, quality = 0.78) {
-      return new Promise((resolve, reject) => {
-        if (!file || !['image/png', 'image/jpeg', 'image/jpg'].includes(file.type)) {
-          reject(new Error('Envie apenas imagens PNG ou JPG.'));
-          return;
-        }
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('Não foi possível ler a imagem.'));
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onerror = () => reject(new Error('Imagem inválida.'));
-          img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
+    let currentTab = 'acervo';
+    let selectedMovieId = null;
+    let draggedId = null;
 
     function loadData() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state.movies = Array.isArray(parsed.movies) && parsed.movies.length > 0
-            ? parsed.movies.map(m => ({ ...m, posterFile: m.posterFile || slugifyPosterFile(m.title) }))
-            : structuredClone(DEFAULT_MOVIES);
-          state.reviews = parsed.reviews && typeof parsed.reviews === 'object' ? parsed.reviews : {};
-          state.posters = parsed.posters && typeof parsed.posters === 'object' ? parsed.posters : {};
-          state.top10 = Array.isArray(parsed.top10) && parsed.top10.length > 0
-            ? parsed.top10.slice(0, 10)
-            : [...DEFAULT_TOP10];
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && Array.isArray(saved.movies) && saved.movies.length > 0) {
+          state = {
+            movies: saved.movies,
+            top10: Array.isArray(saved.top10) ? saved.top10 : INITIAL_TOP10.slice(),
+            reviews: saved.reviews || {},
+            customCovers: saved.customCovers || {}
+          };
           return;
         }
-      } catch (_) {}
-      state.movies = structuredClone(DEFAULT_MOVIES);
-      state.reviews = {};
-      state.posters = {};
-      state.top10 = [...DEFAULT_TOP10];
+      } catch (e) {}
+
+      state = {
+        movies: DEFAULT_MOVIES.slice(),
+        top10: INITIAL_TOP10.slice(),
+        reviews: {},
+        customCovers: {}
+      };
     }
 
     function saveData() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          movies: state.movies,
-          reviews: state.reviews,
-          posters: state.posters,
-          top10: state.top10
-        }));
-      } catch (_) {
-        showToast('Armazenamento cheio. Remova alguma capa antiga.');
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Espaço local cheio. Prefira subir a capa na pasta capas/ do GitHub.');
       }
     }
 
-    function populateGenreSelects() {
-      const genres = [...new Set([...ALL_GENRES, ...state.movies.map(m => m.genre)])]
-        .sort((a, b) => a.localeCompare(b, 'pt-BR'));
-
-      const filterEl = document.getElementById('genreFilter');
-      filterEl.innerHTML = '<option value="all">Todos os gêneros</option>' +
-        genres.map(g => `<option value="${escapeHTML(g)}">${escapeHTML(g)}</option>`).join('');
-
-      const newEl = document.getElementById('newGenre');
-      newEl.innerHTML = genres.map(g => `<option value="${escapeHTML(g)}">${escapeHTML(g)}</option>`).join('');
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
-    function toggleSearchPanel(forceState) {
-      state.searchOpen = typeof forceState === 'boolean' ? forceState : !state.searchOpen;
-      const panel = document.getElementById('searchPanel');
-      const btn = document.getElementById('searchToggleBtn');
-
-      if (state.searchOpen) {
-        panel.classList.remove('search-panel-closed');
-        panel.classList.add('search-panel-open');
-        btn.classList.add('bg-white/85', 'border-white', 'text-ink', 'shadow-sm');
-        setTimeout(() => document.getElementById('searchInput').focus(), 120);
-      } else {
-        panel.classList.remove('search-panel-open');
-        panel.classList.add('search-panel-closed');
-        btn.classList.remove('bg-white/85', 'border-white', 'text-ink', 'shadow-sm');
+    function getCoverSource(movie) {
+      if (state.customCovers[String(movie.id)]) {
+        return state.customCovers[String(movie.id)];
       }
+      return movie.posterFile || `capas/${slugify(movie.title)}.jpg`;
     }
 
-    function switchTab(tab) {
-      state.activeTab = tab;
+    function getFallbackGradient(id) {
+      return FALLBACK_GRADIENTS[id % FALLBACK_GRADIENTS.length];
+    }
 
-      const tabs = {
-        acervo: document.getElementById('tabAcervo'),
-        nostalgia: document.getElementById('tabNostalgia'),
-        top10: document.getElementById('tabTop10')
-      };
-
-      Object.entries(tabs).forEach(([key, el]) => {
-        el.className = key === tab
-          ? 'header-tab-btn liquid-pill-active'
-          : 'header-tab-btn text-ink-secondary hover:text-ink';
+    function compressImageToDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 480;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.8));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
       });
+    }
 
-      const viewShelf = document.getElementById('viewShelf');
-      const viewTop10 = document.getElementById('viewTop10');
-      const heroTop10 = document.getElementById('heroTop10');
-
-      if (tab === 'top10') {
-        viewShelf.classList.add('hidden');
-        viewTop10.classList.remove('hidden');
-        if (state.searchOpen) toggleSearchPanel(false);
-        renderTop10Tab();
-      } else {
-        viewTop10.classList.add('hidden');
-        viewShelf.classList.remove('hidden');
-        heroTop10.classList.toggle('hidden', tab !== 'acervo');
-        renderTop10Strip();
-        renderShelf();
+    function populateGenreFilter() {
+      const select = document.getElementById('genreFilter');
+      const current = select.value;
+      const genres = Array.from(new Set(state.movies.map(m => m.genre).filter(Boolean)))
+        .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      select.innerHTML = '<option value="todos">Todos os gêneros</option>';
+      genres.forEach(g => {
+        const opt = document.createElement('option');
+        opt.value = g;
+        opt.textContent = g;
+        select.appendChild(opt);
+      });
+      if (Array.from(select.options).some(o => o.value === current)) {
+        select.value = current;
       }
     }
 
-    function resetFilters() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('genreFilter').value = 'all';
-      document.getElementById('sortSelect').value = 'default';
-      renderShelf();
-    }
+    function createTop10HeroSection() {
+      const section = document.createElement('section');
+      section.className = 'hero-section';
 
-    function renderTop10Strip() {
-      const strip = document.getElementById('top10Strip');
-      if (!strip) return;
+      const heading = document.createElement('h1');
+      heading.className = 'hero-title';
+      heading.innerHTML = 'Os filmes que<br>me marcaram<span class="dot">.</span>';
+      section.appendChild(heading);
 
-      const items = [];
+      const frame = document.createElement('div');
+      frame.className = 'top10-strip-frame';
+
+      const strip = document.createElement('div');
+      strip.className = 'top10-strip';
+
       for (let i = 0; i < 10; i++) {
         const movieId = state.top10[i];
-        const movie = movieId ? state.movies.find(m => m.id === movieId) : null;
-        const barColor = SLICE_COLORS[i];
+        const movie = state.movies.find(m => m.id === movieId);
+        const color = TOP10_COLORS[i];
+
+        const slice = document.createElement('div');
+        slice.className = 'top10-slice';
+        slice.style.background = getFallbackGradient(movie ? movie.id : i);
+
+        const bar = document.createElement('div');
+        bar.className = 'top10-accent-bar';
+        bar.style.backgroundColor = color;
+        slice.appendChild(bar);
 
         if (movie) {
-          const manualPoster = state.posters[movie.id];
-          const filePoster = movie.posterFile || slugifyPosterFile(movie.title);
-          const s = getPosterStyle(movie);
+          const img = document.createElement('img');
+          img.src = getCoverSource(movie);
+          img.alt = movie.title;
+          img.loading = 'lazy';
+          img.onerror = function () {
+            this.remove();
+          };
+          slice.appendChild(img);
 
-          const mediaHTML = manualPoster
-            ? `<img src="${manualPoster}" alt="${escapeHTML(movie.title)}" />`
-            : `
-              <div class="absolute inset-0" style="background: ${s.bg};">
-                <div class="absolute inset-0" style="background: ${s.orb1}, ${s.orb2};"></div>
-              </div>
-              <img src="${escapeHTML(filePoster)}" alt="${escapeHTML(movie.title)}" loading="lazy" onerror="this.remove()" />
-            `;
-
-          items.push(`
-            <button
-              type="button"
-              onclick="openDetailModal(${movie.id})"
-              class="top10-slice group cursor-pointer focus:outline-none text-left"
-              title="${i + 1}. ${escapeHTML(movie.title)}"
-            >
-              <span class="top10-slice-bar" style="background: ${barColor};"></span>
-              ${mediaHTML}
-              <div class="top10-slice-gradient"></div>
-              <div class="relative z-20 p-1 sm:p-2 flex flex-col items-center text-center w-full mt-auto">
-                <span class="text-base sm:text-2xl font-extrabold leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]" style="color: ${barColor};">
-                  ${i + 1}
-                </span>
-                <span class="mt-1 text-[7px] sm:text-[10px] font-semibold text-white leading-tight line-clamp-2 w-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
-                  ${escapeHTML(movie.title)}
-                </span>
-              </div>
-            </button>
-          `);
+          const overlay = document.createElement('div');
+          overlay.className = 'top10-slice-overlay';
+          overlay.innerHTML = `
+            <div class="top10-num" style="color:${color};">${i + 1}</div>
+            <div class="top10-name">${movie.title}</div>
+          `;
+          slice.appendChild(overlay);
+          slice.addEventListener('click', () => openDetailModal(movie.id));
         } else {
-          items.push(`
-            <div class="top10-slice bg-white/45 items-center justify-center">
-              <span class="top10-slice-bar" style="background: ${barColor}; opacity: 0.7;"></span>
-              <div class="relative z-20 flex flex-col items-center justify-center px-1 text-center">
-                <span class="text-base sm:text-2xl font-extrabold leading-none" style="color: ${barColor}; opacity: 0.85;">
-                  ${i + 1}
-                </span>
-              </div>
-            </div>
-          `);
+          const overlay = document.createElement('div');
+          overlay.className = 'top10-slice-overlay';
+          overlay.innerHTML = `<div class="top10-num" style="color:${color}; opacity:0.65;">${i + 1}</div>`;
+          slice.appendChild(overlay);
         }
+
+        strip.appendChild(slice);
       }
 
-      strip.innerHTML = items.join('');
+      frame.appendChild(strip);
+      section.appendChild(frame);
+      return section;
     }
 
-    function renderShelf() {
-      if (state.activeTab === 'top10') return;
+    function createCardElement(movie, options = {}) {
+      const card = document.createElement('div');
+      card.className = 'movie-card' + (options.isTop10Manage ? ' top10-manage-card' : '');
+      card.dataset.id = movie.id;
+      if (options.isTop10Manage) {
+        card.setAttribute('draggable', 'true');
+      }
 
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const rankIndex = state.top10.indexOf(movie.id);
+      const badgeHtml = rankIndex !== -1 ? `<div class="rank-badge">#${rankIndex + 1}</div>` : '';
+
+      const posterBox = document.createElement('div');
+      posterBox.className = 'poster-box';
+      posterBox.style.background = getFallbackGradient(movie.id);
+      posterBox.innerHTML = `
+        ${badgeHtml}
+        <div class="poster-fallback">
+          <div class="poster-fallback-top">
+            <span>${(movie.genre || 'Filme').split('/')[0].trim()}</span>
+            <span>${movie.year || ''}</span>
+          </div>
+          <div class="poster-fallback-title">${movie.title}</div>
+          <div class="poster-fallback-line"></div>
+        </div>
+      `;
+
+      const img = document.createElement('img');
+      img.src = getCoverSource(movie);
+      img.alt = movie.title;
+      img.loading = 'lazy';
+      img.onerror = function () {
+        this.remove();
+      };
+      posterBox.appendChild(img);
+
+      const meta = document.createElement('div');
+      meta.className = 'card-meta';
+      meta.innerHTML = `
+        <div class="card-title">${movie.title}</div>
+        <div class="card-year">${movie.year || '—'}</div>
+      `;
+
+      card.appendChild(posterBox);
+      card.appendChild(meta);
+      card.addEventListener('click', () => openDetailModal(movie.id));
+
+      if (options.isTop10Manage) {
+        card.addEventListener('dragstart', (e) => {
+          draggedId = movie.id;
+          card.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+        });
+        card.addEventListener('dragend', () => {
+          card.classList.remove('dragging');
+          document.querySelectorAll('.top10-manage-card').forEach(c => c.classList.remove('drag-over'));
+        });
+        card.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          if (draggedId !== movie.id) card.classList.add('drag-over');
+        });
+        card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          card.classList.remove('drag-over');
+          if (draggedId === null || draggedId === movie.id) return;
+          const fromIdx = state.top10.indexOf(draggedId);
+          const toIdx = state.top10.indexOf(movie.id);
+          if (fromIdx === -1 || toIdx === -1) return;
+          const [moved] = state.top10.splice(fromIdx, 1);
+          state.top10.splice(toIdx, 0, moved);
+          saveData();
+          render();
+        });
+      }
+
+      return card;
+    }
+
+    function getFilteredMovies(category) {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const genre = document.getElementById('genreFilter').value;
       const sort = document.getElementById('sortSelect').value;
 
-      let filtered = state.movies.filter(m => {
-        const matchesCat = m.category === state.activeTab;
-        const matchesQuery = !query || m.title.toLowerCase().includes(query);
-        const matchesGenre = genre === 'all' || m.genre === genre;
-        return matchesCat && matchesQuery && matchesGenre;
-      });
-
-      if (sort === 'alpha') {
-        filtered.sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
-      } else if (sort === 'alpha_desc') {
-        filtered.sort((a, b) => b.title.localeCompare(a.title, 'pt-BR'));
+      let list = state.movies.filter(m => m.category === category);
+      if (q) {
+        list = list.filter(m =>
+          m.title.toLowerCase().includes(q) ||
+          (m.genre || '').toLowerCase().includes(q)
+        );
+      }
+      if (genre !== 'todos') {
+        list = list.filter(m => m.genre === genre);
+      }
+      if (sort === 'az') {
+        list.sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
       } else if (sort === 'year_desc') {
-        filtered.sort((a, b) => (b.year || 0) - (a.year || 0));
+        list.sort((a, b) => (b.year || 0) - (a.year || 0));
       } else if (sort === 'year_asc') {
-        filtered.sort((a, b) => (a.year || 9999) - (b.year || 9999));
+        list.sort((a, b) => (a.year || 0) - (b.year || 0));
+      }
+      return list;
+    }
+
+    function render() {
+      const main = document.getElementById('mainContainer');
+      main.innerHTML = '';
+
+      if (currentTab === 'acervo') {
+        main.appendChild(createTop10HeroSection());
       }
 
-      const grid = document.getElementById('moviesGrid');
-      const empty = document.getElementById('emptyState');
+      if (currentTab === 'top10') {
+        const header = document.createElement('div');
+        header.className = 'top10-tab-header';
+        header.innerHTML = `
+          <h2>Meu Top 10</h2>
+          <p>${state.top10.length}/10 escolhidos · Arraste e solte para reordenar</p>
+        `;
+        main.appendChild(header);
 
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        empty.classList.remove('hidden');
-        return;
-      }
-      empty.classList.add('hidden');
-
-      grid.innerHTML = filtered.map(movie => `
-        <article class="movie-card group cursor-pointer flex flex-col gap-2" onclick="openDetailModal(${movie.id})">
-          <div class="poster-frame">
-            ${renderPosterHTML(movie)}
-          </div>
-          <div class="px-1 flex items-baseline justify-between gap-2">
-            <h3 class="text-[13px] font-semibold text-ink truncate" title="${escapeHTML(movie.title)}">
-              ${escapeHTML(movie.title)}
-            </h3>
-            <span class="text-[11px] text-ink-muted shrink-0 tabular-nums">${movie.year || ''}</span>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function renderTop10Tab() {
-      const gridEl = document.getElementById('top10Grid');
-      const emptyEl = document.getElementById('top10Empty');
-
-      const ranked = state.top10
-        .map(id => state.movies.find(m => m.id === id))
-        .filter(Boolean);
-
-      if (ranked.length === 0) {
-        gridEl.innerHTML = '';
-        emptyEl.classList.remove('hidden');
-        return;
-      }
-      emptyEl.classList.add('hidden');
-
-      gridEl.innerHTML = ranked.map((movie, i) => `
-        <div
-          draggable="true"
-          ondragstart="handleDragStart(${i})"
-          ondragover="handleDragOver(event)"
-          ondragleave="handleDragLeave(event)"
-          ondrop="handleDrop(event, ${i})"
-          onclick="openDetailModal(${movie.id})"
-          class="movie-card cursor-grab active:cursor-grabbing flex flex-col gap-2"
-        >
-          <div class="poster-frame">
-            ${renderPosterHTML(movie)}
-            <span class="absolute top-2.5 left-2.5 z-20 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/90 text-ink border border-white shadow-sm backdrop-blur-md">
-              #${i + 1}
-            </span>
-          </div>
-          <div class="px-1 flex items-baseline justify-between gap-2">
-            <h3 class="text-[13px] font-semibold text-ink truncate">${escapeHTML(movie.title)}</h3>
-            <span class="text-[11px] text-ink-muted shrink-0 tabular-nums">${movie.year || ''}</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function handleDragStart(index) {
-      state.draggedIndex = index;
-    }
-
-    function handleDragOver(e) {
-      e.preventDefault();
-      e.currentTarget.classList.add('drag-over');
-    }
-
-    function handleDragLeave(e) {
-      e.currentTarget.classList.remove('drag-over');
-    }
-
-    function handleDrop(e, targetIndex) {
-      e.preventDefault();
-      e.currentTarget.classList.remove('drag-over');
-      const fromIndex = state.draggedIndex;
-      state.draggedIndex = null;
-      if (fromIndex === null || fromIndex === targetIndex) return;
-      const [moved] = state.top10.splice(fromIndex, 1);
-      state.top10.splice(targetIndex, 0, moved);
-      saveData();
-      renderTop10Tab();
-      renderTop10Strip();
-      showToast('Ordem do Top 10 atualizada.');
-    }
-
-    function openDetailModal(movieId) {
-      const movie = state.movies.find(m => m.id === movieId);
-      if (!movie) return;
-      state.editingMovieId = movieId;
-
-      document.getElementById('modalPoster').innerHTML = renderPosterHTML(movie);
-      document.getElementById('modalTitle').textContent = movie.title;
-      document.getElementById('modalCategoryBadge').textContent = movie.category === 'nostalgia' ? 'Nostalgia' : 'Acervo';
-      document.getElementById('modalGenreBadge').textContent = movie.genre;
-      document.getElementById('modalYearBadge').textContent = movie.year || '';
-      document.getElementById('modalSynopsis').textContent = movie.synopsis || '';
-      document.getElementById('modalReview').value = state.reviews[movieId] || '';
-      document.getElementById('modalPosterPathHint').textContent = movie.posterFile || slugifyPosterFile(movie.title);
-
-      document.getElementById('removeDetailPosterBtn').classList.toggle('hidden', !state.posters[movieId]);
-      syncModalTop10Button();
-      document.getElementById('detailModal').classList.remove('hidden');
-    }
-
-    function closeDetailModal() {
-      document.getElementById('detailModal').classList.add('hidden');
-      document.getElementById('detailPosterInput').value = '';
-      state.editingMovieId = null;
-    }
-
-    async function handleDetailPosterUpload(e) {
-      const file = e.target.files && e.target.files[0];
-      const id = state.editingMovieId;
-      if (!file || !id) return;
-
-      try {
-        const dataUrl = await compressImageToDataURL(file);
-        state.posters[id] = dataUrl;
-        saveData();
-
-        const movie = state.movies.find(m => m.id === id);
-        document.getElementById('modalPoster').innerHTML = renderPosterHTML(movie);
-        document.getElementById('removeDetailPosterBtn').classList.remove('hidden');
-        renderTop10Strip();
-        renderShelf();
-        if (state.activeTab === 'top10') renderTop10Tab();
-        showToast('Capa salva.');
-      } catch (err) {
-        showToast(err.message || 'Erro ao enviar imagem.');
-      } finally {
-        e.target.value = '';
-      }
-    }
-
-    function removeDetailPoster() {
-      const id = state.editingMovieId;
-      if (!id || !state.posters[id]) return;
-      delete state.posters[id];
-      saveData();
-
-      const movie = state.movies.find(m => m.id === id);
-      document.getElementById('modalPoster').innerHTML = renderPosterHTML(movie);
-      document.getElementById('removeDetailPosterBtn').classList.add('hidden');
-      renderTop10Strip();
-      renderShelf();
-      if (state.activeTab === 'top10') renderTop10Tab();
-      showToast('Capa removida.');
-    }
-
-    function syncModalTop10Button() {
-      const idx = state.top10.indexOf(state.editingMovieId);
-      const btn = document.getElementById('modalTop10Btn');
-      if (idx !== -1) {
-        btn.className = 'w-full py-2 px-3 rounded-xl text-xs font-semibold transition bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80';
-        btn.textContent = `Remover do Top 10 (#${idx + 1})`;
-      } else {
-        btn.className = 'w-full py-2 px-3 rounded-xl text-xs font-semibold transition bg-ink hover:bg-black text-white shadow-sm';
-        btn.textContent = 'Adicionar ao Top 10';
-      }
-    }
-
-    function toggleTop10FromModal() {
-      const id = state.editingMovieId;
-      if (!id) return;
-      const movie = state.movies.find(m => m.id === id);
-      const idx = state.top10.indexOf(id);
-
-      if (idx !== -1) {
-        state.top10.splice(idx, 1);
-        showToast(`"${movie.title}" removido do Top 10.`);
-      } else {
-        if (state.top10.length >= 10) {
-          showToast('Seu Top 10 já tem 10 filmes. Remova um antes de adicionar.');
+        if (state.top10.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.innerHTML = `
+            <h3>Seu Top 10 está vazio</h3>
+            <p>Toque em qualquer filme no Acervo ou em Nostalgia e clique em <strong>Adicionar ao Top 10</strong>.</p>
+          `;
+          main.appendChild(empty);
           return;
         }
-        state.top10.push(id);
-        showToast(`"${movie.title}" adicionado ao Top 10 (#${state.top10.length}).`);
+
+        const grid = document.createElement('div');
+        grid.className = 'top10-manage-grid';
+        state.top10.forEach(id => {
+          const movie = state.movies.find(m => m.id === id);
+          if (movie) grid.appendChild(createCardElement(movie, { isTop10Manage: true }));
+        });
+        main.appendChild(grid);
+        return;
       }
 
-      saveData();
-      syncModalTop10Button();
-      renderTop10Strip();
-      if (state.activeTab === 'top10') renderTop10Tab();
+      const list = getFilteredMovies(currentTab);
+      if (list.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.innerHTML = `
+          <h3>Nenhum filme encontrado</h3>
+          <p>Ajuste a busca ou o filtro de gênero.</p>
+        `;
+        main.appendChild(empty);
+        return;
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'movie-grid';
+      list.forEach(movie => grid.appendChild(createCardElement(movie)));
+      main.appendChild(grid);
     }
 
-    function saveDetailModal() {
-      const id = state.editingMovieId;
-      if (!id) return;
-      state.reviews[id] = document.getElementById('modalReview').value.trim();
-      saveData();
-      closeDetailModal();
-      showToast('Resenha salva.');
+    function openDetailModal(id) {
+      const movie = state.movies.find(m => m.id === id);
+      if (!movie) return;
+      selectedMovieId = id;
+
+      const posterEl = document.getElementById('detailPoster');
+      posterEl.style.background = getFallbackGradient(movie.id);
+      posterEl.innerHTML = `
+        <div class="poster-fallback">
+          <div class="poster-fallback-top">
+            <span>${(movie.genre || 'Filme').split('/')[0].trim()}</span>
+            <span>${movie.year || ''}</span>
+          </div>
+          <div class="poster-fallback-title">${movie.title}</div>
+          <div class="poster-fallback-line"></div>
+        </div>
+      `;
+
+      const img = document.createElement('img');
+      img.src = getCoverSource(movie);
+      img.alt = movie.title;
+      img.onerror = function () {
+        this.remove();
+      };
+      posterEl.appendChild(img);
+
+      document.getElementById('removeCoverBtn').style.display = state.customCovers[String(id)] ? 'inline-block' : 'none';
+      document.getElementById('posterFileHint').textContent = `Arquivo GitHub: ${movie.posterFile || 'capas/' + slugify(movie.title) + '.jpg'}`;
+
+      document.getElementById('detailTitle').textContent = movie.title;
+      document.getElementById('detailYear').textContent = movie.year || '—';
+      document.getElementById('detailGenre').textContent = movie.genre || 'Filme';
+      document.getElementById('detailCategory').textContent = movie.category === 'nostalgia' ? 'Nostalgia' : 'Acervo';
+      document.getElementById('detailSynopsis').textContent = movie.synopsis || 'Sem sinopse cadastrada.';
+      document.getElementById('reviewInput').value = state.reviews[String(id)] || '';
+
+      updateTop10Button();
+      document.getElementById('detailModal').classList.add('open');
     }
 
-    function openAddModal() {
-      state.newMoviePosterData = null;
-      document.getElementById('newPosterPreview').innerHTML = '2:3';
-      document.getElementById('removeNewPosterBtn').classList.add('hidden');
-      document.getElementById('newPosterInput').value = '';
-      document.getElementById('newCategory').value = state.activeTab === 'nostalgia' ? 'nostalgia' : 'acervo';
-      document.getElementById('addModal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('newTitle').focus(), 80);
+    function updateTop10Button() {
+      const btn = document.getElementById('toggleTop10Btn');
+      const idx = state.top10.indexOf(selectedMovieId);
+      if (idx !== -1) {
+        btn.textContent = `Remover do Top 10 (#${idx + 1})`;
+        btn.classList.add('in-top10');
+      } else {
+        btn.textContent = 'Adicionar ao Top 10';
+        btn.classList.remove('in-top10');
+      }
     }
 
-    function closeAddModal() {
-      document.getElementById('addModal').classList.add('hidden');
-      state.newMoviePosterData = null;
-    }
+    // ===== EVENTOS =====
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTab = btn.dataset.tab;
+        render();
+      });
+    });
 
-    async function handleNewPosterUpload(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
+    document.getElementById('toggleSearchBtn').addEventListener('click', (e) => {
+      const panel = document.getElementById('searchPanelWrap');
+      panel.classList.toggle('open');
+      e.currentTarget.classList.toggle('active');
+      if (panel.classList.contains('open')) {
+        document.getElementById('searchInput').focus();
+      }
+    });
+
+    ['searchInput', 'genreFilter', 'sortSelect'].forEach(id => {
+      document.getElementById(id).addEventListener('input', render);
+      document.getElementById(id).addEventListener('change', render);
+    });
+
+    document.getElementById('closeDetailModal').addEventListener('click', () => {
+      document.getElementById('detailModal').classList.remove('open');
+      selectedMovieId = null;
+    });
+
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') {
+        document.getElementById('detailModal').classList.remove('open');
+        selectedMovieId = null;
+      }
+    });
+
+    document.getElementById('detailCoverInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file || selectedMovieId === null) return;
       try {
         const dataUrl = await compressImageToDataURL(file);
-        state.newMoviePosterData = dataUrl;
-        document.getElementById('newPosterPreview').innerHTML = `<img src="${dataUrl}" alt="Prévia da capa" class="w-full h-full object-cover" />`;
-        document.getElementById('removeNewPosterBtn').classList.remove('hidden');
+        state.customCovers[String(selectedMovieId)] = dataUrl;
+        saveData();
+        openDetailModal(selectedMovieId);
+        render();
+        showToast('Capa salva localmente neste aparelho!');
       } catch (err) {
-        showToast(err.message || 'Erro ao enviar imagem.');
-      } finally {
-        e.target.value = '';
+        showToast('Erro ao carregar imagem.');
       }
-    }
+      e.target.value = '';
+    });
 
-    function removeNewPoster() {
-      state.newMoviePosterData = null;
-      document.getElementById('newPosterPreview').innerHTML = '2:3';
-      document.getElementById('removeNewPosterBtn').classList.add('hidden');
-    }
+    document.getElementById('removeCoverBtn').addEventListener('click', () => {
+      if (selectedMovieId === null) return;
+      delete state.customCovers[String(selectedMovieId)];
+      saveData();
+      openDetailModal(selectedMovieId);
+      render();
+      showToast('Capa local removida.');
+    });
 
-    function handleAddMovie(e) {
+    document.getElementById('toggleTop10Btn').addEventListener('click', () => {
+      if (selectedMovieId === null) return;
+      const idx = state.top10.indexOf(selectedMovieId);
+      if (idx !== -1) {
+        state.top10.splice(idx, 1);
+        showToast('Removido do Meu Top 10');
+      } else {
+        if (state.top10.length >= 10) {
+          showToast('Seu Top 10 já tem 10 filmes.');
+          return;
+        }
+        state.top10.push(selectedMovieId);
+        showToast('Adicionado ao Meu Top 10');
+      }
+      saveData();
+      updateTop10Button();
+      render();
+    });
+
+    document.getElementById('reviewInput').addEventListener('input', (e) => {
+      if (selectedMovieId === null) return;
+      state.reviews[String(selectedMovieId)] = e.target.value;
+      saveData();
+    });
+
+    document.getElementById('openAddBtn').addEventListener('click', () => {
+      document.getElementById('addModal').classList.add('open');
+    });
+
+    document.getElementById('closeAddModal').addEventListener('click', () => {
+      document.getElementById('addModal').classList.remove('open');
+    });
+
+    document.getElementById('addModal').addEventListener('click', (e) => {
+      if (e.target.id === 'addModal') {
+        document.getElementById('addModal').classList.remove('open');
+      }
+    });
+
+    document.getElementById('addMovieForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const title = document.getElementById('newTitle').value.trim();
       if (!title) return;
 
       const year = parseInt(document.getElementById('newYear').value, 10) || new Date().getFullYear();
+      const genre = document.getElementById('newGenre').value.trim() || 'Filme';
       const category = document.getElementById('newCategory').value;
-      const genre = document.getElementById('newGenre').value;
-      const synopsis = document.getElementById('newSynopsis').value.trim() || 'Filme adicionado à prateleira pessoal.';
-      const nextId = state.movies.reduce((max, m) => Math.max(max, m.id), 104) + 1;
+      const synopsis = document.getElementById('newSynopsis').value.trim() || 'Adicionado à sua prateleira pessoal.';
+      const nextId = Math.max(0, ...state.movies.map(m => m.id)) + 1;
 
-      state.movies.unshift({
+      const newMovie = {
         id: nextId,
         title,
         year,
         genre,
         category,
         synopsis,
-        posterFile: slugifyPosterFile(title)
-      });
+        posterFile: `capas/${slugify(title)}.jpg`
+      };
 
-      if (state.newMoviePosterData) {
-        state.posters[nextId] = state.newMoviePosterData;
+      const fileInput = document.getElementById('newCoverInput');
+      if (fileInput.files && fileInput.files[0]) {
+        try {
+          const dataUrl = await compressImageToDataURL(fileInput.files[0]);
+          state.customCovers[String(nextId)] = dataUrl;
+        } catch (err) {}
       }
 
+      state.movies.unshift(newMovie);
       saveData();
-      populateGenreSelects();
-      e.target.reset();
-      closeAddModal();
-      switchTab(category);
-      showToast(`"${title}" adicionado.`);
-    }
+      populateGenreFilter();
+      document.getElementById('addMovieForm').reset();
+      document.getElementById('addModal').classList.remove('open');
+      render();
+      showToast('Filme adicionado!');
+    });
 
-    function showToast(message) {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto liquid-glass-strong px-4 py-2 rounded-full text-xs font-medium text-ink transition-all duration-300';
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(8px)';
-        setTimeout(() => toast.remove(), 260);
-      }, 2400);
-    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('detailModal').classList.remove('open');
+        document.getElementById('addModal').classList.remove('open');
+        selectedMovieId = null;
+      }
+    });
 
-    function escapeHTML(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function init() {
-      loadData();
-      populateGenreSelects();
-      renderTop10Strip();
-      renderShelf();
-      renderTop10Tab();
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeDetailModal();
-          closeAddModal();
-          if (state.searchOpen) toggleSearchPanel(false);
-        }
-      });
-    }
-
-    window.addEventListener('DOMContentLoaded', init);
+    // ===== INIT =====
+    loadData();
+    populateGenreFilter();
+    render();
   </script>
 </body>
 </html>
